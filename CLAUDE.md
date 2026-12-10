@@ -44,6 +44,6 @@ Każda osoba ma własną gałąź i własny folder. Podział na moduły nie jest
 
 ## Modele i klucze
 
-- Do testów i developmentu używaj tańszych modeli: domyślnie Haiku (`claude-haiku-5-5`), a gdy nie wystarcza, Sonnet (`claude-sonnet-5-5`). Droższe modele tylko po uzgodnieniu z zespołem, np. na demo.
+- Kod aplikacji wywołuje przez API model Sonnet (`claude-sonnet-5-5`). Inne modele tylko po uzgodnieniu z zespołem. Ta zasada nie dotyczy modelu ani ustawień samego Claude Code.
 - Nazwę modelu trzymaj w jednym miejscu w module, żeby łatwo było ją podmienić.
 - Klucz API trzymaj tylko w `.env`. Nie wpisuj go w kod, logi ani commity. Nowe zmienne dopisuj do `.env.example` bez wartości.
