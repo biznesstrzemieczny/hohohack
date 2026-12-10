@@ -1,0 +1,37 @@
+# Zasady pracy w tym repo
+
+Projekt na hackathon. Pracują nad nim równolegle 4 osoby, każda ze swoim Claude Code. Zasady obowiązują ludzi i Claude'a.
+
+## Podział
+
+Każda osoba ma własną gałąź i własny folder. Uzupełnijcie tabelę na starcie:
+
+| Osoba | Gałąź | Folder |
+| ----- | ----- | ------ |
+| 1. _do uzupełnienia_ | | |
+| 2. _do uzupełnienia_ | | |
+| 3. _do uzupełnienia_ | | |
+| 4. _do uzupełnienia_ | | |
+
+- Pracuj tylko w folderze przypisanym do bieżącej gałęzi (`git branch --show-current`). Jeśli gałęzi nie ma w tabeli, zapytaj, czyj to moduł.
+- Nie zmieniaj cudzych modułów bez uzgodnienia z właścicielem. Jeśli zadanie tego wymaga, zatrzymaj się i powiedz, jaka zmiana jest potrzebna i u kogo.
+- Pliki wspólne (`pyproject.toml`, `uv.lock`, `README.md`, `CLAUDE.md`, `.gitignore`, `.env.example`) zmieniaj osobnym, małym commitem i daj znać zespołowi.
+
+## Git
+
+- Często, a zawsze przed rozpoczęciem pracy i przed pushem: `git pull --rebase origin main`.
+- Małe commity: jedna zmiana, jeden commit, krótki opis.
+- Pracuj na swojej gałęzi, nie bezpośrednio na `main`. Działające kawałki scalaj do `main` często.
+- Po rebase wypchniętej gałęzi użyj `git push --force-with-lease`, wyłącznie na swojej gałęzi. Nigdy nie rób force push na `main`.
+- Konflikt w cudzym kodzie rozwiązuj z jego właścicielem. Konflikt w `uv.lock`: najpierw rozwiąż `pyproject.toml`, potem uruchom `uv lock`.
+
+## Python
+
+- Python 3.13, wyłącznie przez uv: `uv sync`, `uv add <pakiet>`, `uv run ...`. Nie używaj `pip install`.
+- Skrypty korzystające z API: `uv run --env-file .env python <folder>/<plik>.py`.
+
+## Modele i klucze
+
+- Do testów i developmentu używaj tańszych modeli: domyślnie Haiku (`claude-haiku-5-5`), a gdy nie wystarcza, Sonnet (`claude-sonnet-5-5`). Droższe modele tylko po uzgodnieniu z zespołem, np. na demo.
+- Nazwę modelu trzymaj w jednym miejscu w module, żeby łatwo było ją podmienić.
+- Klucz API trzymaj tylko w `.env`. Nie wpisuj go w kod, logi ani commity. Nowe zmienne dopisuj do `.env.example` bez wartości.

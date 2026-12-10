@@ -1,0 +1,10 @@
+[project]
+name = "hohohack"
+version = "0.1.0"
+description = "Szkielet projektu na hackathon"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.19.0",
+    "claude-agent-sdk>=0.2.190",
+    "mcp[cli]>=2.3.0",
+]
