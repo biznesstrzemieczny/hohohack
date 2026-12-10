@@ -4,15 +4,16 @@ Projekt na hackathon. Pracują nad nim równolegle 4 osoby, każda ze swoim Clau
 
 ## Podział
 
-Każda osoba ma własną gałąź i własny folder. Uzupełnijcie tabelę na starcie:
+Każda osoba ma własną gałąź i własny folder. Podział na moduły nie jest jeszcze ustalony:
 
 | Osoba | Gałąź | Folder |
 | ----- | ----- | ------ |
-| 1. _do uzupełnienia_ | | |
-| 2. _do uzupełnienia_ | | |
-| 3. _do uzupełnienia_ | | |
-| 4. _do uzupełnienia_ | | |
+| Jakub | `jakub` | _do ustalenia_ |
+| Maciej | `maciej` | _do ustalenia_ |
+| Miłosz | `milosz` | _do ustalenia_ |
+| Wiktor | `wiktor` | _do ustalenia_ |
 
+- Dopóki folder jest „do ustalenia”, zapytaj, gdzie umieścić kod, zamiast wybierać samodzielnie. Po ustaleniu wpisz go do tabeli.
 - Pracuj tylko w folderze przypisanym do bieżącej gałęzi (`git branch --show-current`). Jeśli gałęzi nie ma w tabeli, zapytaj, czyj to moduł.
 - Nie zmieniaj cudzych modułów bez uzgodnienia z właścicielem. Jeśli zadanie tego wymaga, zatrzymaj się i powiedz, jaka zmiana jest potrzebna i u kogo.
 - Pliki wspólne (`pyproject.toml`, `uv.lock`, `README.md`, `CLAUDE.md`, `.gitignore`, `.env.example`) zmieniaj osobnym, małym commitem i daj znać zespołowi.
