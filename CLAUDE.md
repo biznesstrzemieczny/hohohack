@@ -8,10 +8,10 @@ Każda osoba ma własną gałąź i własny folder. Podział na moduły nie jest
 
 | Osoba | Gałąź | Folder |
 | ----- | ----- | ------ |
-| Jakub | `jakub` | _do ustalenia_ |
-| Maciej | `maciej` | _do ustalenia_ |
-| Miłosz | `milosz` | _do ustalenia_ |
-| Wiktor | `wiktor` | _do ustalenia_ |
+| Jakub | `dev-jakub` | _do ustalenia_ |
+| Maciej | `dev-maciej` | _do ustalenia_ |
+| Miłosz | `dev-milosz` | _do ustalenia_ |
+| Wiktor | `dev-wiktor` | _do ustalenia_ |
 
 - Dopóki folder jest „do ustalenia”, zapytaj, gdzie umieścić kod, zamiast wybierać samodzielnie. Po ustaleniu wpisz go do tabeli.
 - Pracuj tylko w folderze przypisanym do bieżącej gałęzi (`git branch --show-current`). Jeśli gałęzi nie ma w tabeli, zapytaj, czyj to moduł.
