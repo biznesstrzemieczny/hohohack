@@ -21,7 +21,8 @@ Każda osoba ma własną gałąź i własny folder. Podział na moduły nie jest
 ## Git
 
 - Często, a zawsze przed rozpoczęciem pracy i przed pushem: `git pull --rebase origin main`.
-- Małe commity: jedna zmiana, jeden commit, krótki opis.
+- Małe commity: jedna zmiana, jeden commit.
+- Opisy commitów krótkie, w trybie rozkazującym. Opisują zmianę, a nie polecenie, np. „Dodaj endpoint /chat”.
 - Pracuj na swojej gałęzi, nie bezpośrednio na `main`. Działające kawałki scalaj do `main` często.
 - Po rebase wypchniętej gałęzi użyj `git push --force-with-lease`, wyłącznie na swojej gałęzi. Nigdy nie rób force push na `main`.
 - Konflikt w cudzym kodzie rozwiązuj z jego właścicielem. Konflikt w `uv.lock`: najpierw rozwiąż `pyproject.toml`, potem uruchom `uv lock`.
