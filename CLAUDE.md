@@ -2,6 +2,16 @@
 
 Projekt na hackathon. Pracują nad nim równolegle 4 osoby, każda ze swoim Claude Code. Zasady obowiązują ludzi i Claude'a.
 
+## Kontekst
+
+- Hackathon Ho Ho Hack 2026 (AI safety i agenci AI), sobota 12.12.2026, kodowanie 11:00–20:00.
+- Priorytet: działające demo przed 20:00.
+- Ocena: użyteczność 8, innowacyjność 8, wykonalność 8, prezentacja 4.
+- Challenge'e:
+  - e2e: weryfikacja kodu pisanego przez AI,
+  - Zowie: agenci obsługi klienta z deterministycznymi regułami i audytem.
+- Budżet API jest mały, więc do testów używaj Haiku lub Sonneta.
+
 ## Podział
 
 Każda osoba ma własną gałąź i własny folder. Podział na moduły nie jest jeszcze ustalony:
