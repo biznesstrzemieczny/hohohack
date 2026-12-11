@@ -47,3 +47,15 @@ Każda osoba ma własną gałąź i własny folder. Podział na moduły nie jest
 - Kod aplikacji wywołuje przez API model Sonnet (`claude-sonnet-5-5`). Inne modele tylko po uzgodnieniu z zespołem. Ta zasada nie dotyczy modelu ani ustawień samego Claude Code.
 - Nazwę modelu trzymaj w jednym miejscu w module, żeby łatwo było ją podmienić.
 - Klucz API trzymaj tylko w `.env`. Nie wpisuj go w kod, logi ani commity. Nowe zmienne dopisuj do `.env.example` bez wartości.
+
+## Status pracy (przekazanie między Claude Code a Codexem)
+
+- Każda osoba ma plik `status/<imię>.md`, gdzie imię jest z nazwy gałęzi (`dev-maciej` → `status/maciej.md`). Zmienia go tylko właściciel.
+- Aktualizuj go sam, bez proszenia: przy każdym commicie (w tym samym commicie), po każdej decyzji albo zmianie planu i zawsze, gdy zbliża się limit użycia. Jeśli pliku nie ma, utwórz go.
+- Plik ma pokazywać obecny stan, a nie historię, maksymalnie ok. 40 linii, w sekcjach:
+  - **Zadanie**: moje zadanie z sekcji Zadania.
+  - **Działa**: pliki i funkcje, które działają, oraz komendy do uruchomienia i testów.
+  - **Teraz**: nad czym pracuję i na czym stanąłem, z treścią nienaprawionych błędów.
+  - **Nie działało**: co próbowałem i odrzuciłem.
+  - **Następne kroki**: 3 punkty w kolejności.
+- Nigdy nie wpisuj kluczy ani zawartości `.env`.

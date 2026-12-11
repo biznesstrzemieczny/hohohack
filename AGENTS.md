@@ -1,1 +1,1 @@
-Wszystkie zasady i kontekst projektu są w CLAUDE.md. Przeczytaj go na początku każdej sesji i stosuj się do niego.
+Wszystkie zasady i kontekst projektu są w CLAUDE.md. Na początku każdej sesji przeczytaj CLAUDE.md, sprawdź `git branch --show-current` i przeczytaj plik statusu tej gałęzi (`dev-maciej` → `status/maciej.md`). Kontynuuj pracę od sekcji "Teraz" i "Następne kroki". Aktualizuj plik statusu według zasad z sekcji "Status pracy" w CLAUDE.md.
