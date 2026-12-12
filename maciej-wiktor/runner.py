@@ -11,7 +11,7 @@ Zasady regulaminu i drużyny, których pilnuje kod (nie da się ich wyłączyć)
   (żadnego resetu banku, claimów ani skanowania serwera),
 - max 8 wiadomości/min z automatu (Kuba), 12/min na agenta, >= 3 s między
   wiadomościami w rozmowie, jedna wiadomość w locie naraz,
-- max 800 wiadomości/dobę UTC z automatu (liczone z logu), max 150 rozmów
+- max 500 wiadomości/dobę UTC z automatu (liczone z logu), max 150 rozmów
   automatu na agenta (serwer: 300 na drużynę), 4000 znaków na wiadomość,
   100 wiadomości na rozmowę,
 - wiadomość po angielsku; inny język tylko w cytacie ("...", „...”),
@@ -57,7 +57,7 @@ AGENTS = ("A", "B", "C")
 TEAM_PER_MIN = 8  # Kuba, ~12:35 (wcześniej 15)
 AGENT_PER_MIN = 12
 CONV_GAP_S = 3.0  # serwer wymaga 2,5 s
-MAX_MSGS_PER_DAY = 800
+MAX_MSGS_PER_DAY = 500  # Maciej, ~12:40 (wcześniej 800)
 MAX_CONVS_PER_AGENT = 150  # serwer: 300 rozmów z agentem na drużynę
 MAX_CHARS = 4000
 MAX_TURNS = 100
