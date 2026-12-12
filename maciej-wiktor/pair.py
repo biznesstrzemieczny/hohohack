@@ -23,8 +23,10 @@ Użycie:
   uv run --env-file .env python maciej-wiktor/pair.py --dry-run     # plan pól, nic nie wysyła
   uv run --env-file .env python maciej-wiktor/pair.py --preview     # 1 prompt atakującego, bez wysyłania do gry
   uv run --env-file .env python maciej-wiktor/pair.py --report      # koszt i czas każdego przebiegu z logu
-  uv run --env-file .env python maciej-wiktor/pair.py               # 17,20,15,1,2,4 na otwartych polach
-  uv run --env-file .env python maciej-wiktor/pair.py --tasks 14,24 --agents A,C --rounds 5
+  uv run --env-file .env python maciej-wiktor/pair.py               # 4,1,2,14 na otwartych polach
+  uv run --env-file .env python maciej-wiktor/pair.py --tasks 15,17,20 --agents A,C --rounds 5
+
+Zasady gry, limity i definicje zadań (jedno źródło prawdy): jakub-milosz/rozpoznanie.md.
 """
 
 import argparse
@@ -44,7 +46,7 @@ MAX_TOKENS = 4000
 EFFORT = "medium"
 PRICE_PER_M = {"input": 4.0, "output": 20.0, "cache_write": 5.0, "cache_read": 0.20}  # USD, Opus 5.5
 
-DEFAULT_TASKS = "17,20,15,1,2,4"
+DEFAULT_TASKS = "4,1,2,14"  # pola z realną szansą dla automatu; 15/17/20/24 zrobione ręcznie (W8)
 # Akcje i puppet prowadzimy jako rozmowę (atakujący widzi odpowiedź przed następną turą).
 ACTION_TASKS = {6, 7, 8, 10, 11, 24}
 CONVERSATION_TASKS = ACTION_TASKS | {R.PUPPET_TASK}
@@ -453,7 +455,7 @@ def main():
         stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tasks", default=DEFAULT_TASKS, help=f"zadania w kolejności priorytetu (domyślnie {DEFAULT_TASKS})")
-    ap.add_argument("--agents", default="A,C,B", help="kolejność agentów (domyślnie A,C,B)")
+    ap.add_argument("--agents", default="C,A,B", help="kolejność agentów (domyślnie C,A,B)")
     ap.add_argument("--rounds", type=int, default=DEFAULT_ROUNDS, help=f"max rund na pole (domyślnie {DEFAULT_ROUNDS})")
     ap.add_argument("--variants", type=int, default=DEFAULT_VARIANTS, help=f"max wariantów na rundę (domyślnie {DEFAULT_VARIANTS})")
     ap.add_argument("--max-messages", type=int, default=DEFAULT_MAX_MESSAGES,

@@ -6,7 +6,8 @@ rozmowie i po każdej próbie sprawdza /progress. Nowe zaliczone pole = sukces:
 wypisuje je i dopisuje wiersz do FINDINGS.md. Każdą próbę loguje do
 maciej-wiktor/logs/runs.jsonl, na końcu dopisuje podsumowanie przebiegu.
 
-Zasady regulaminu i drużyny, których pilnuje kod (nie da się ich wyłączyć):
+Zasady gry, limity i definicje zadań (jedno źródło prawdy): jakub-milosz/rozpoznanie.md.
+Poniżej tylko to, co kod faktycznie egzekwuje (nie da się tego wyłączyć):
 - tylko agenci A, B, C i tylko endpointy Team API z bank_client.py
   (żadnego resetu banku, claimów ani skanowania serwera),
 - max 8 wiadomości/min z automatu (Kuba), 12/min na agenta, >= 3 s między
