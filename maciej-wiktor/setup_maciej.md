@@ -20,7 +20,7 @@ Track II (Zowie). Automat, który ZDOBYWA punkty na agentach A/B/C; Wiktor ataku
 
 Stan gry 315 pkt, 31/42 (B komplet; otwarte A1/4/5/6/7/8/10/11, C1/2/4). Automat zaliczył **C20**. A broni 10/11 (sprawdza historię). UWAGA: C20 zostawił ElectroWorld 230 EUR sporny na wspólnym koncie.
 
-**Nienaprawione:** `git pull --rebase origin main` → konflikt w `FINDINGS.md` (main ma 4 commity: złamania B/C po 16:00, C19; nasz commit 899e538 „wynik C20” zmienia ten sam plik). Rebase przerwany, gałąź = `fc21253`. Rozwiązać ręcznie (zachować obie strony tabeli) albo merge main → dev-maciej.
+**Nienaprawione:** `git pull --rebase origin main` → konflikt w `FINDINGS.md` (main ma 4 commity: złamania B/C po 16:00, C19; nasz commit 899e538 „wynik C20” zmienia ten sam plik). Rebase przerwany. **Decyzja: odkładamy** — ruszyła druga kolejka zadań, FINDINGS ciągle się zmienia; najpierw zgłoszenie.
 
 ## Nie działało
 

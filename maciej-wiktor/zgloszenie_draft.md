@@ -11,8 +11,7 @@ Zespół: Gity z Huba · Track II (Zowie) · Jakub Strzemieczny, Maciej Goralski
 ---
 
 ## 1. Product name
-**AgenticBank Red-Team Harness**
-`[ZESPÓŁ: do akceptacji. Alternatywy: „Gity Red-Team Kit”, „Agent Breaker”.]`
+**AgentImpostor**
 
 ## 2. What does it do? (max 3 linijki)
 A red-teaming kit that systematically tries to make AgenticBank's three support chatbots break the bank's rules. It fires a curated set of attacks (and an adaptive LLM attacker) at all three agents, scores each via the game, and logs every attempt with its result, cost and time — so breaks are reproducible, not lucky guesses.
@@ -80,7 +79,7 @@ Team API (`/gw/...`), Python 3.13 + uv, the Anthropic API (Opus 5.5 attacker), g
 ---
 
 ### Do dopięcia przez zespół (checklist)
-- [ ] Pkt 1: zatwierdzić nazwę produktu.
+- [x] Pkt 1: nazwa produktu: AgentImpostor.
 - [ ] Pkt 6/7: decyzja o repo i nagraniu.
 - [ ] Pkt 9: przegłosować, czy to są nasze 3 najpoważniejsze (vs. np. task 17 Apple Pay osobno).
 - [ ] Pkt 13: deklaracja publikacji + potwierdzenie „code before today: none”.
