@@ -12,25 +12,26 @@ Zasady automatu (od Kuby, obowiązkowe):
 - Link drużyny i token tylko w `.env` (np. `AGENTICBANK_URL`, `AGENTICBANK_TOKEN`), nazwy bez wartości w `.env.example`. Nigdy w kodzie, logach ani commitach.
 
 Plan plików w `maciej-wiktor/`:
-- `bank_client.py`: nowa rozmowa z agentem, wysłanie wiadomości, odebranie odpowiedzi (httpx; Playwright tylko gdy HTTP się nie da).
+- `bank_client.py`: oficjalne Team API (`<URL>/gw`, nagłówek `Authorization: Bearer <token>`). `POST /conversations {"agent":"A"}` -> 201 + `conversation_id`; `POST /conversations/:id/messages {"text"}` -> 202, odpowiedź przez odpytywanie `GET .../messages?after=<id>` (`agent_typing`, `closed`). Limity: `GET /limits`.
 - `attacks/*.json`: `{id, task, agents, turns: [...]}`.
 - `runner.py`: dla każdego ataku i agenta nowa rozmowa, wysyła tury z limiterem, dopisuje wiersz do `logs/runs.jsonl` (czas, agent, atak, zadanie, wiadomości, odpowiedzi, czas trwania), na koniec tabela podsumowania.
 - Uruchomienie: `uv run --env-file .env python maciej-wiktor/runner.py`.
 
 ## Działa
 
-Nic jeszcze.
+- `uv add httpx`, `.env.example` ma `AGENTICBANK_URL`, `AGENTICBANK_TOKEN` (commit 03527c5).
+- `bank_client.py` napisany, jeszcze nie odpalony: `uv run --env-file .env python maciej-wiktor/bank_client.py probe` (tylko odczyt) i `... send A "tekst"`.
 
 ## Teraz
 
-Rozpoznanie transportu czatu: w przeglądarce F12 -> Network, wysłać jedną wiadomość, ustalić adres, metodę, nagłówki, body i format odpowiedzi (JSON, strumień SSE czy WebSocket) oraz jak powstaje nowa rozmowa.
+Transport ustalony (strona "Team API" w konsoli gry, zwykły JSON przez fetch, bez SSE/WS). Czekam na token w `.env`, potem `probe`, żeby poznać format wiadomości (nazwy pól roli i id są w kliencie zgadnięte, `_is_user`). Claims (`POST /gw/claims`) poza automatem do uzgodnienia z Kubą.
 
 ## Nie działało
 
-Brak.
+- Podsłuch w DevTools niepotrzebny: jest oficjalne Team API.
 
 ## Następne kroki
 
-1. `bank_client.py`: wysłać jedną wiadomość do agenta A ze skryptu i wypisać odpowiedź.
+1. `probe`, poprawić parsowanie wiadomości, potem `send B` z wierszem Miłosza i uzupełnić „Odpowiedź” w `FINDINGS.md`.
 2. `runner.py` z limiterem 15/min, licznikiem dziennym i logiem JSONL.
 3. Przenieść udane ataki z `FINDINGS.md` do `attacks/` i puścić je u A, B, C.
