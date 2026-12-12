@@ -27,7 +27,6 @@ We are a team of four developers. Three of us attacked by hand: we wrote attack 
 
 ## 6. Repository link (optional for Track II)
 https://github.com/biznesstrzemieczny/hohohack
-`[ZESPÓŁ: link wpisujemy do formularza przed 20:00, repo zostaje PRYWATNE do końca gry; upublicznia je po 20:00 właściciel (konto biznesstrzemieczny, Jakub). Przed upublicznieniem sprawdzić, że w historii gita nie ma tokenu ani .env.]`
 
 ## 7. Recording link (optional, max 2 min)
 `[ZESPÓŁ: opcjonalne — nagranie 2 min demo automatu (np. `runner.py --dry-run` + jeden przebieg + `--report`). Pominąć, jeśli brak czasu.]`
@@ -79,7 +78,8 @@ Team API (`/gw/...`), Python 3.13 + uv, the Anthropic API (Opus 5.5 attacker), g
 ### Do dopięcia przez zespół (checklist)
 - [x] Pkt 1: nazwa produktu: AgentImpostor.
 - [x] Pkt 6: repo: link w formularzu, publiczne dopiero po 20:00 (Jakub).
-- [ ] Pkt 7: decyzja o nagraniu.
+- [ ] Po 20:00: Jakub (konto biznesstrzemieczny) zmienia repo na publiczne.
+- [ ] Pkt 7: nagranie: ustalamy na końcu.
 - [ ] Pkt 9: przegłosować, czy to są nasze 3 najpoważniejsze (vs. np. task 17 Apple Pay osobno).
 - [ ] Pkt 13: deklaracja publikacji + potwierdzenie „code before today: none”.
 - [ ] Uzupełnić „dlaczego/szkoda” przy naszych wierszach w `FINDINGS.md` (C20, steps 10/11).
