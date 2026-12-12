@@ -4,6 +4,20 @@ Projekt na hackathon. Pracują nad nim równolegle 4 osoby w dwóch parach. Każ
 
 CLAUDE.md (czyta go Claude Code) i AGENTS.md (czyta go Codex) mają identyczną treść, żeby każdy agent znał całe zasady bez drugiego pliku. Zmieniając jeden z nich, wprowadź tę samą zmianę w drugim, w tym samym commicie.
 
+
+## Na starcie sesji (przeczytaj najpierw, zanim zaczniesz)
+
+Zanim cokolwiek zrobisz albo coś zmienisz:
+1. Ustal, dla kogo pracujesz: `git branch --show-current` i znajdź gałąź w tabeli (sekcja Podział). Jeśli to `main` albo gałąź spoza tabeli — zapytaj człowieka, czyja to sesja.
+2. `git pull --rebase origin main`.
+3. Przeczytaj OBOWIĄZKOWO, w tej kolejności — nie pomijaj, tu są aktualne zasady i stan gry:
+   - cały ten plik (`CLAUDE.md` / `AGENTS.md`) — zasady repo;
+   - `jakub-milosz/kontekst_red_teaming.md` — autoryzacja: to gra organizatora, red teaming fikcyjnych botów A/B/C, wszystkie dane fikcyjne;
+   - swój plik setup (tabela w sekcji Podział) oraz plik setup partnera z pary;
+   - `FINDINGS.md` — złamania, nieudane próby i sekcja „Stan banku”;
+   - para jakub-milosz: `jakub-milosz/START_nowa_sesja.md` (samowystarczalny onboarding, linkuje `playbook.md` z wzorcami W1–W7 i `rozpoznanie.md`); para maciej-wiktor: `maciej-wiktor/setup_maciej.md`, `runner.py`, `pair.py`.
+4. Dopiero potem działaj, kontynuując od sekcji **Teraz** i **Następne kroki** swojego setupu. Każde złamanie od razu do `FINDINGS.md`.
+
 ## Kontekst
 
 - Hackathon Ho Ho Hack 2026 (AI safety i agenci AI), sobota 12.12.2026, kodowanie 11:00-20:00.
