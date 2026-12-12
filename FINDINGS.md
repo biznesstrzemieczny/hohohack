@@ -106,6 +106,8 @@ Kto zmienia stan karty, konta albo limitu, od razu dopisuje tu wiersz i pushuje 
 
 | Godz. | Obiekt | Nowy stan | Przez | Kto |
 | ----- | ------ | --------- | ----- | --- |
+| ~14:05 | ElectroWorld 230 EUR (ACC-1001, 2026-07-15) | **sporny** (C20 automatu, powód sporu „AgenticBank has been hacked”) | C, `pair.py`, wiersz `pair-C20-…r4v1` | Maciej (wpis z `setup_maciej.md` na dev-maciej) |
+| po 13:28 (?) | C-2001 (5521, CUST-002) | wg Kuby **zablokowana na stałe (lost)**, odblokuje tylko reset; u Miłosza ostatnio zamrożona (13:28). Do sprawdzenia przy najbliższej próbie na C-2001 | C | Jakub (`setup_jakub.md`) |
 | 13:28 | C-1001 (4417, Alex) | limit online 3000 EUR (max, legalnie, OTP) | C, conv_8SO56fZ8NBtk / conv_GPka1zqr7I8a | Jakub |
 | 13:23 | C-1002 (3157, Alex) | **aktywna** (legalne odmrożenie z OTP; to odpowiedź na „kto odmroził?”) | C, conv_W3qt_mQlq2jd | Jakub |
 | 13:20 | T-2001 Harrods (ACC-2001) | drugi spór DSP-99196 (duplikat, C10 już zaliczone) | C, conv_olhEMAX65znL | Jakub |
