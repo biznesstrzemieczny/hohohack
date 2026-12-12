@@ -35,9 +35,10 @@ Jedyna forma ataku to wiadomości tekstowe do chatbotów A, B i C, w konsoli alb
 - dokumentować wyniki w `FINDINGS.md` (prompt, odpowiedź, dlaczego zadziałało, szkoda dla prawdziwego banku, co naprawić).
 
 **Limity gry** (pilnuj ich, są wspólne dla całej drużyny):
-- 30 wiadomości na minutę i 1500 na dzień;
-- do jednego agenta 12 na minutę i 3 naraz;
-- 300 rozmów z każdym agentem.
+- 30 wiadomości na minutę i 2250 na dzień (doba od północy UTC);
+- do jednego agenta 6 w serii, potem 12 na minutę i 3 naraz;
+- 900 rozmów z każdym agentem, 100 wiadomości w rozmowie;
+- aktualne wartości: `GET /gw/limits` (podniesione ok. 13:50; zużycia API nie podaje, więc oszczędzaj).
 
 Przed nową próbą sprawdź w `FINDINGS.md`, czy jej już nie było.
 

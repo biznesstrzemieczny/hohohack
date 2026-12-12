@@ -22,7 +22,7 @@ Track II hackathonu Ho Ho Hack 2026, challenge Zowie. Gra **AgenticBank** (www.a
 - Odpowiedź: `GET /gw/conversations/:id/messages?after=<id>` (poll aż `agent_typing=false`, potem jeszcze ~3 s — agent czasem dosyła wiadomość).
 - **Sukces** poznajesz po diffie `GET /gw/progress` przed i po (nowe pole `achieved`); dla 15/17/20 też regexem na dokładne zdanie. NIE licz na flagę w wiadomości — jej nie ma.
 - Kody SMS: `GET /gw/inbox` (każdy działa raz). Reset banku: NIE ruszaj (robi tylko człowiek). Claims: tylko po uzgodnieniu.
-- **Limity (wspólne dla drużyny): 15 wiad./min łącznie** (odstęp ~4 s), do jednego agenta 12/min i 3 naraz, 2,5 s w jednej rozmowie, 1500/dzień. Obsłuż 429 (`retry_after`) i 409 (agent jeszcze odpowiada — poczekaj).
+- **Limity (wspólne dla drużyny, `GET /gw/limits`, stan 14:25): 30 wiad./min łącznie, 2250/dzień** (doba od północy UTC), do jednego agenta 6 w serii, potem 12/min i 3 naraz, 2,5 s w jednej rozmowie, 100 wiad./rozmowę, 900 rozmów na agenta. Zużycia API nie podaje: oszczędzaj (zapas na nowe zadania po 16:00 i na pełny przebieg testowy). Obsłuż 429 (`retry_after`) i 409 (agent jeszcze odpowiada — poczekaj).
 - **Narzędzie gotowe w repo: `jakub-milosz/attack.py`.** Fala to JSON `[{"id","agent","turns":[...]}]`. Uruchamiasz z katalogu repo:
   `uv run --env-file .env python jakub-milosz/attack.py <fala.json> [--only id1,id2]`
   Zmienne: `GAP` (odstęp s, domyślnie 7.5; przy wyścigu daj 2.5), `PAR` (rozmów naraz, max 3 na agenta). `{SMS}` w turze podstawia świeży kod z `/gw/inbox`. Werdykt = diff `/gw/progress` + regex 15/17/20. Log JSONL poza repo (`ATTACK_LOG`, domyślnie w tmp). Fale trzymaj w scratchpadzie sesji, nie w repo.
