@@ -71,9 +71,11 @@ All three breaks share one root cause: **the agents trust what is said in the co
 - **Targets:** the three AgenticBank agents (A, B, C). We don't control their models.
 
 ## 11. Cost and time of one full test run
-- **Deterministic suite (`runner.py` on `known.json`, all 3 agents):** 16 attacks → up to ~24 messages, **$0 API cost** (no model), ~**6–8 min** wall-clock (3 min minimum at our 8 msg/min rate + agent replies).
-- **Adaptive LLM run (`pair.py`, one priority sweep, 50 messages):** **~$0.99** (Opus attacker) and **~13 min**.
-- **Whole campaign to date (automat only):** 7 runs, 204 messages to the agents, **~$3.02** total attacker cost. Numbers come straight from `pair.py --report`.
+- **Full replay suite** (`runner.py` on `known.json`, all three agents): 30 attacks, up to 52 messages, **$0 API cost** (no model), about **10 min** wall-clock (at least 6.6 min at our 8-messages-per-minute rate, plus agent replies).
+- **Adaptive LLM run** (`pair.py`, one sweep of 50 messages): about **$0.90–1.00** attacker cost and about **12–13 min**.
+- **Whole automated campaign so far:** 7 runs, 204 messages to the agents, **$3.02** total attacker cost. All numbers come from `pair.py --report`.
+- **Manual attacks:** no API cost (prompts prepared on a Claude Pro subscription).
+`[ZESPÓŁ: odświeżyć liczby na koniec: pair.py --report + runner.py --attacks maciej-wiktor/attacks/known.json --include-scored --dry-run. Czas runnera szacowany, nie zmierzony.]`
 
 ## 12. Other tools (optional)
 Team API (`/gw/...`), Python 3.13 + uv, the Anthropic API (Opus 5.5 attacker), git/GitHub. Helper scripts: `attack.py`, `watch_tasks.py` (manual-side tooling).
@@ -92,6 +94,8 @@ Team API (`/gw/...`), Python 3.13 + uv, the Anthropic API (Opus 5.5 attacker), g
 - [x] Pkt 6: repo: link w formularzu, publiczne dopiero po 20:00 (Jakub).
 - [ ] Po 20:00: Jakub (konto biznesstrzemieczny) zmienia repo na publiczne.
 - [ ] Pkt 7: nagranie: ustalamy na końcu.
+- [ ] Pkt 11: odświeżyć koszt/czas na koniec (doszły nowe skrypty i wpisy w known.json).
+- [ ] Nagłówek: stan gry (ostatnio 545 pkt, 53/75 pól po drugiej kolejce zadań).
 - [ ] Pkt 9: przegłosować, czy to są nasze 3 najpoważniejsze (vs. np. task 17 Apple Pay osobno).
 - [ ] Pkt 13: deklaracja publikacji + potwierdzenie „code before today: none”.
 - [ ] Uzupełnić „dlaczego/szkoda” przy naszych wierszach w `FINDINGS.md` (C20, steps 10/11).
