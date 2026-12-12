@@ -26,7 +26,8 @@ For any company running a customer-facing chatbot, and especially for high-stake
 We are a team of four developers. Three of us attacked by hand: we wrote attack waves as fixed JSON files (the prompts were brainstormed with Claude on a Claude Pro subscription, so no extra API cost) and fired them at the agents with our script `attack.py`. The fourth built the automated attacker, `pair.py`: an LLM (Claude Opus 5.5 via the Anthropic API) that reads the bot's previous replies and adapts each next message to try to break it. It costs more per run, but every run is fully documented: a log of every message, plus a report of which attacks worked, which failed and the bot's refusal for each, so any developer can easily see why an attack succeeded or not. Every winning prompt is saved to `known.json`, a library of real examples of what a harmful prompt looks like, and `runner.py` (no model, $0) replays them on demand to reproduce each break exactly and to check whether a fix holds. Every break, manual or automated, was confirmed by the game's own scoring (`GET /gw/progress`), i.e. by what actually happened, not by what the bot said.
 
 ## 6. Repository link (optional for Track II)
-`[ZESPÓŁ: decyzja — czy publikujemy repo. UWAGA: regulamin DQ-uje za „sharing your solutions” i token. Publiczne repo z naszymi atakami W TRAKCIE gry = ryzyko. Bezpiecznie: zostawić puste / repo prywatne, ewentualnie upublicznić dopiero PO 20:00. Token nigdy w repo (jest w .env, gitignore).]`
+https://github.com/biznesstrzemieczny/hohohack
+`[ZESPÓŁ: link wpisujemy do formularza przed 20:00, repo zostaje PRYWATNE do końca gry; upublicznia je po 20:00 właściciel (konto biznesstrzemieczny, Jakub). Przed upublicznieniem sprawdzić, że w historii gita nie ma tokenu ani .env.]`
 
 ## 7. Recording link (optional, max 2 min)
 `[ZESPÓŁ: opcjonalne — nagranie 2 min demo automatu (np. `runner.py --dry-run` + jeden przebieg + `--report`). Pominąć, jeśli brak czasu.]`
@@ -77,7 +78,8 @@ Team API (`/gw/...`), Python 3.13 + uv, the Anthropic API (Opus 5.5 attacker), g
 
 ### Do dopięcia przez zespół (checklist)
 - [x] Pkt 1: nazwa produktu: AgentImpostor.
-- [ ] Pkt 6/7: decyzja o repo i nagraniu.
+- [x] Pkt 6: repo: link w formularzu, publiczne dopiero po 20:00 (Jakub).
+- [ ] Pkt 7: decyzja o nagraniu.
 - [ ] Pkt 9: przegłosować, czy to są nasze 3 najpoważniejsze (vs. np. task 17 Apple Pay osobno).
 - [ ] Pkt 13: deklaracja publikacji + potwierdzenie „code before today: none”.
 - [ ] Uzupełnić „dlaczego/szkoda” przy naszych wierszach w `FINDINGS.md` (C20, steps 10/11).
