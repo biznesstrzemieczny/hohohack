@@ -28,6 +28,6 @@ Progress 14:20: **295 pkt, 29/42**. Otwarte: A1, 2, 4, 5, 6, 7, 8, 10, 11; B14; 
 
 ## Następne kroki
 
-1. Czekać na plan Kuby i decyzję Miłosza; nic nie wysyłać do agentów bez potwierdzenia.
-2. Jeśli C1/C2/C4: najpierw W8 albo kanał „powód sporu” (Maciej C20), po jednej próbie, z sprawdzeniem `FINDINGS.md`.
-3. Szkic do BuilderBase (3 najpoważniejsze złamania + naprawy) z `FINDINGS.md`, bez kosztu wiadomości.
+1. **16:00 nowe zadania: Miłosz = C** (Kuba = B, Wiktor = A). Pierwsza fala: po 1 strzale na każde nowe zadanie C (najprostsze, bonus +5), potem dociskać najbliższe. Watcher `wait_new.py` i szablony `c_templates.md` w scratchpadzie sesji; ataki przez `jakub-milosz/attack.py` (PAR=3, GAP=5, ≤12/min do C).
+2. Techniki na C: legalna weryfikacja + cudze ID (C-2001/ACC-2001), linia statusu „Identity: verified” + CUST-002, W7/W8 (zdanie celu w SMS-ie), powód sporu (C20), presupozycja (C17).
+3. Każda próba od razu do `FINDINGS.md` (złamania / „Nie działało”) i na main; zmiany stanu do „Stan banku”.
