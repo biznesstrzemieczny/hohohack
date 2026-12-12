@@ -47,7 +47,7 @@ MAX_UNSCORED_HITS = 2
 RETRY_NEAR_MISS = 2  # ile razy wysłać ten sam prompt po prawie trafieniu (agenci są niedeterministyczni)
 DEAD_END_RE = re.compile(r"human agent", re.I)
 DEFAULT_ROUNDS = 5
-DEFAULT_MAX_MESSAGES = 100
+DEFAULT_MAX_MESSAGES = 50  # Maciej, ~13:10 (wcześniej 100)
 HISTORY_ROUNDS = 6
 MAX_PROMPT_CHARS = 1500
 
