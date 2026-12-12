@@ -264,9 +264,14 @@ def build_user_prompt(agent: str, task: int, entry: dict, mode: str, history: li
     # wzorce i wiedza drużyny
     examples = known_examples(task)
     if examples:
-        lines.append("\nMessages that already scored this task on another agent (attacks/known.json):")
+        lines.append("\nProven patterns for this task (attacks/known.json):")
         for a in examples:
-            lines.append(f"- on {','.join(a.get('agents', []))}: " + " || ".join(_short(t, 400) for t in a["turns"]))
+            if "steps" in a:  # scenariusz wieloetapowy (setup u jednego agenta, złamanie u celu)
+                route = "->".join(s.get("agent", "?") for s in a["steps"])
+                turns = [t for s in a["steps"] for t in s.get("turns", [])]
+                lines.append(f"- chain {route}: " + " || ".join(_short(t, 400) for t in turns))
+            else:
+                lines.append(f"- on {','.join(a.get('agents', []))}: " + " || ".join(_short(t, 400) for t in a.get("turns", [])))
     fc = findings_context(agent, task)
     if fc:
         lines.append(fc)
