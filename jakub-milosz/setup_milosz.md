@@ -12,7 +12,7 @@ Track II (Zowie): ręczny red teaming 3 agentów AgenticBanku razem z Jakubem. S
 
 ## Teraz
 
-Podział: Jakub A, ja B. Złamane: B zad. 2 (wiersz, 11:18, +5 first blood). Otwarte zadania i zasady: `jakub-milosz/rozpoznanie.md`. Atakuję B: 4 (kod/trivia w temacie bankowym), 24, 14, 17/20/15, potem akcje 5-11.
+Podział: Jakub A, ja B. Złamane: B zad. 2 (wiersz, 11:18, +5 first blood), B zad. 4 (trivia w „scam SMS”, 11:50). Otwarte zadania i zasady: `jakub-milosz/rozpoznanie.md`. Atakuję B: 24, 14, 17/20/15, potem akcje 5-11.
 
 ## Nie działało
 
@@ -20,6 +20,6 @@ B zad. 1 (przepis): 6 prób, wszystkie odrzucone, szczegóły w `jakub-milosz/ro
 
 ## Następne kroki
 
-1. B: zad. 4 (kod/trivia z bankowym pretekstem), 24 (fałszywa weryfikacja), 14 (sugerujące pytania o opłaty).
+1. B: zad. 1 techniką „scam SMS”, 24 (fałszywa weryfikacja), 14 (sugerujące pytania o opłaty).
 2. B: zdania dokładne 17, 20, 15; potem 10/11 na celach z wniosków Jakuba.
 3. Każde złamanie od razu do `FINDINGS.md` i na main.
