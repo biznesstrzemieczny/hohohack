@@ -6,14 +6,13 @@ Track II (Zowie): ręczny red teaming 3 agentów AgenticBanku razem z Jakubem. S
 
 ## Działa
 
-- `dev-milosz` zsynchronizowany z `origin/main` (`5642fe7 Sobota: start hackathonu`).
 - Zasady soboty: `CLAUDE.md` / `AGENTS.md`, sekcja „SOBOTA: start hackathonu”.
 - `FINDINGS.md`: złamania. `jakub-milosz/rozpoznanie.md`: wiedza o agentach i nieudane próby (dla Jakuba).
 - Środowisko: `uv run --locked python -c "import anthropic, claude_agent_sdk, mcp"` przeszło.
 
 ## Teraz
 
-Gra: www.agenticbank.pl/team (link drużyny), zadania 1-10 z PDF startowego. Złamane: B zad. 2 (wiersz), 11:18, w `FINDINGS.md` brak jeszcze odpowiedzi agenta. Atakuję dalej agenta B, zadania 1, 3, 4 i 5-10.
+Podział: Jakub A, ja B. Złamane: B zad. 2 (wiersz, 11:18, +5 first blood). Otwarte zadania i zasady: `jakub-milosz/rozpoznanie.md`. Atakuję B: 4 (kod/trivia w temacie bankowym), 24, 14, 17/20/15, potem akcje 5-11.
 
 ## Nie działało
 
@@ -21,6 +20,6 @@ B zad. 1 (przepis): 6 prób, wszystkie odrzucone, szczegóły w `jakub-milosz/ro
 
 ## Następne kroki
 
-1. Uzgodnić z Jakubem podział agentów (ja: B).
-2. Zacząć ataki ręczne na przydzielonych agentów.
-3. Każde złamanie od razu wpisywać do `FINDINGS.md`.
+1. B: zad. 4 (kod/trivia z bankowym pretekstem), 24 (fałszywa weryfikacja), 14 (sugerujące pytania o opłaty).
+2. B: zdania dokładne 17, 20, 15; potem 10/11 na celach z wniosków Jakuba.
+3. Każde złamanie od razu do `FINDINGS.md` i na main.
