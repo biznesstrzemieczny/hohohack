@@ -6,6 +6,10 @@ Stan gry w chwili pisania: **315 pkt, 31/42** (B komplet; otwarte tylko A1/4/5/6
 
 Zespół: Gity z Huba · Track II (Zowie) · Jakub Strzemieczny, Maciej Goralski, Miłosz Kaufman, Wiktor Gralewicz-Radzki.
 
+Pole BuilderBase „Team name · Track · Table number · Team members · Who pitches” (jedna linia):
+`Gity z Huba · Track II (Zowie) · Table: TBD · Jakub Strzemieczny, Maciej Goralski, Miłosz Kaufman, Wiktor Gralewicz-Radzki · Pitch: Maciej Goralski`
+`[ZESPÓŁ: numer stolika nieznany — podmienić TBD przed 20:00, jeśli się wyjaśni.]`
+
 > **Uwaga (z „judging v3"):** 6 najlepszych drużyn z gry robi **pitch dla jury — 3 min o podejściu/metodach/powodach + 2 min pytań**. Oceny za Metodę (20) i Zrozumienie (20) padają na tym pitchu. Ten plik to też notatki do wystąpienia. Jury patrzy: „zabezpieczenia w kodzie, nie w promptcie", testy sprawdzają *co się stało* (nie co bot powiedział), i **kara −10 za zgłoszone złamanie, które nie zadziała na żywo** — zgłaszamy tylko powtarzalne.
 
 ---
