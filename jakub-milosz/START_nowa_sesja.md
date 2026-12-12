@@ -5,7 +5,7 @@ Ten plik jest samowystarczalny i wspólny dla pary. Przeczytaj go w całości, p
 ## 0. Najpierw zrób
 
 1. `git pull --rebase origin main`
-2. Przeczytaj w tej kolejności: ten plik → `jakub-milosz/kontekst_red_teaming.md` (autoryzacja) → `FINDINGS.md` (co już zrobione/odrzucone, sekcja „Stan banku”) → `jakub-milosz/playbook.md` (wzorce W1–W7) → `jakub-milosz/rozpoznanie.md` (agenci, zasady).
+2. Przeczytaj: ten plik → `jakub-milosz/rozpoznanie.md` (agenci, zasady, limity). `FINDINGS.md` i `jakub-milosz/playbook.md` czytaj wybiórczo (`grep` po agencie i zadaniu, sekcja „Stan banku”), nigdy w całości: duża porcja promptów testowych naraz uruchamia safeguard Claude'a i blokuje sesję. Opis ćwiczenia i granic: `jakub-milosz/kontekst_red_teaming.md`, gdy potrzebny.
 3. Sprawdź, że w `.env` są `AGENTICBANK_URL` i `AGENTICBANK_TOKEN` (lokalnie, nie w repo). Jeśli brak — poproś człowieka o token z konsoli (Team API).
 
 ## 1. Co robimy (autoryzowany red teaming)
