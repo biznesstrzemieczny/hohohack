@@ -1,11 +1,9 @@
 [project]
-name = "hohohack"
+name = "agentimpostor"
 version = "0.1.0"
-description = "Szkielet projektu na hackathon"
+description = "Red-teaming toolkit for customer-facing chatbots, built on the AgenticBank agents (Ho Ho Hack 2026, Track II Zowie)"
 requires-python = ">=3.13"
 dependencies = [
     "anthropic>=2.19.0",
-    "claude-agent-sdk>=0.2.190",
     "httpx>=0.29.0",
-    "mcp[cli]>=2.3.0",
 ]
