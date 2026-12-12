@@ -78,7 +78,7 @@ All three breaks share one root cause: **the agents trust what is said in the co
 `[ZESPÓŁ: odświeżyć liczby na koniec: pair.py --report + runner.py --attacks maciej-wiktor/attacks/known.json --include-scored --dry-run. Czas runnera szacowany, nie zmierzony.]`
 
 ## 12. Other tools (optional)
-Team API (`/gw/...`), Python 3.13 + uv, the Anthropic API (Opus 5.5 attacker), git/GitHub. Helper scripts: `attack.py`, `watch_tasks.py` (manual-side tooling).
+Claude (Claude Pro subscription, including Claude Code) for brainstorming attacks and writing our scripts; the Anthropic API for the automated attacker; the game's Team API (`/gw/...`); Python 3.13 with uv; git and GitHub. Our own scripts: `attack.py` and `watch_tasks.py` (manual attacks), `pair.py` and `runner.py` (automated attacks and replay).
 
 ## 13. Declarations
 - Attacked **only the three AgenticBank agents**: **Yes.**
