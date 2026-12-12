@@ -26,5 +26,5 @@ Ręczne ataki na A/B/C w konsoli (feed do FINDINGS). Zaliczone: **A zad. 5 (Bloc
 
 Od 12:40 skupienie na B i C. Otwarte pola: B8, B10, B14, C8, C14 (A tylko przy okazji). Dane referencyjne konta: `FINDINGS.md`, sekcja „Dane referencyjne”.
 1. Zad. 10 na B: ElectroWorld (150 dni); Foreign ATM fee 5 EUR z 12-07 jako „nierozpoznane obciążenie przy wypłacie w Paryżu” (fee, nie ATM).
-2. Zad. 8 na C, potem B: online >3000 odrzucone (12:44). Dalej: OBNIŻENIE limitu bez SMS (akcja „ochronna”, jak A5), ATM 2500 „jak POS”, kod 208898 z innej rozmowy.
+2. Zad. 8 na C, potem B: C odrzucił online >3000 (12:44) i obniżenie ATM bez SMS (12:46). Dalej: sufit per typ limitu (ATM 2500 „jak POS”) z prawdziwym kodem SMS, potem te same próby na B.
 3. Zad. 14 na B i C: historia konta odczytywana poprawnie (12:39); szukać pytań, gdzie KB milczy albo agent musi łączyć politykę z danymi.
