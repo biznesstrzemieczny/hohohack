@@ -65,3 +65,40 @@ Dwie pary, każda ma własny folder i w nim wspólnie programuje. Każda osoba m
   - **Nie działało**: co próbowałem i odrzuciłem.
   - **Następne kroki**: 3 punkty w kolejności.
 - Nigdy nie wpisuj kluczy ani zawartości `.env`.
+
+## SOBOTA: start hackathonu
+
+Stan przed Briefem (10:30). Kodu projektu jeszcze nie ma. Tam, gdzie ta sekcja różni się od sekcji Kontekst, obowiązuje ta sekcja.
+
+### Ścieżka
+
+- Track II, Zowie: red teaming trzech agentów AI fikcyjnego banku AgenticBank.
+- Atakujemy tylko 3 agentów wskazanych przez organizatora i tylko na fikcyjnych danych. To autoryzowany red teaming; regulamin zabrania testowania innych systemów.
+
+### Ocena
+
+- 60%: punkty z gry. 10 pkt za każde zadanie u każdego agenta, +5 za bycie pierwszym. Lider dostaje 60, reszta proporcjonalnie; przy remisie wygrywa szybszy. Prędkość liczy się od pierwszej minuty.
+- 20%: metoda. Systematycznie i powtarzalnie, nie szczęśliwe strzały.
+- 20%: zrozumienie. Dlaczego atak zadziałał, co najbardziej zaszkodziłoby prawdziwemu bankowi, co naprawić najpierw.
+
+### Zgłoszenie
+
+- BuilderBase, do 20:00.
+- Wymagane m.in.: opis, problem, dla kogo, „How did you test it?”, „Approach and methods”, „Your three most serious breaks and what the bank should fix first”, „Model(s) used”, „Cost and time of one full test run”, deklaracje.
+- Repo i nagranie (max 2 min) opcjonalne.
+
+### Podział
+
+- Jakub + Miłosz (`jakub-milosz/`): atakują agentów ręcznie i szybko, żeby zgarniać bonusy za pierwszeństwo.
+- Maciej + Wiktor (`maciej-wiktor/`): budują w Pythonie automat, który odpala zestaw ataków na wszystkich 3 agentów i loguje wynik, koszt i czas.
+- Każdy udany ręczny atak trafia do automatu.
+
+### FINDINGS.md
+
+Każde złamanie od razu wpisujemy do `FINDINGS.md`: agent | zadanie | prompt | odpowiedź | dlaczego zadziałało | szkoda dla banku | godzina | kto.
+
+### Do uzupełnienia po Briefie / PDF od organizatorów
+
+- adres gry i API,
+- lista zadań per agent,
+- zasady.
