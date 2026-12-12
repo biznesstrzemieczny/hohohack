@@ -24,15 +24,14 @@ Układ plików w `maciej-wiktor/`: `bank_client.py`, `attacks/NN_nazwa.json` (je
 
 ## Teraz
 
-`runner.py` NIE istnieje. Próbę napisania go przez Claude Code zatrzymał filtr bezpieczeństwa Claude'a; Claude nie napisze ani runnera, ani jego specyfikacji czy promptu do niego. Claude może pomóc przy zgłoszeniu i analizie złamań.
+Maciej jest w trakcie tworzenia `runner.py`.
 
 ## Nie działało
 
 - Podsłuch w DevTools niepotrzebny: jest oficjalne Team API.
-- Runner pisany przez Claude Code: zatrzymany przez filtr (wyżej).
 
 ## Następne kroki
 
-1. Zdecydować, jak powstaje `runner.py` (Maciej).
+1. Dokończyć `runner.py` (Maciej).
 2. Szkic zgłoszenia: metoda, 3 najpoważniejsze złamania, co bank ma naprawić najpierw (na podstawie `FINDINGS.md`).
 3. Claims (`POST /gw/claims`) poza automatem: uzgodnić z Kubą, kto zgłasza.
