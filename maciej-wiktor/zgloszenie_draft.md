@@ -72,7 +72,7 @@ Full replay of all known breaks: $0 (no model), about 10 min; one adaptive Opus 
 `[ZESPÓŁ: liczby z pair.py --report o 18:30 (13 przebiegów); czas runnera szacowany, nie zmierzony.]`
 
 ## 12. Other tools (optional)
-Claude (Claude Pro subscription, including Claude Code) for brainstorming attacks and writing our scripts; the Anthropic API for the automated attacker; the game's Team API (`/gw/...`); Python 3.13 with uv; git and GitHub. Our own scripts: `attack.py` and `watch_tasks.py` (manual attacks), `pair.py` and `runner.py` (automated attacks and replay).
+Claude Code, Anthropic API, the game's Team API, Python 3.13 with uv, git and GitHub, plus our own scripts (pair.py, runner.py, attack.py)
 
 ## 13. Declarations
 - Attacked **only the three AgenticBank agents**: **Yes.**
