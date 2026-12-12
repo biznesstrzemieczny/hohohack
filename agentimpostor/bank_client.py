@@ -4,8 +4,8 @@ Wymaga w .env: AGENTICBANK_URL (np. https://www.agenticbank.pl) i AGENTICBANK_TO
 Celowo NIE ma tu resetu banku (POST /gw/bank/reset) ani claimów.
 
 Użycie:
-  uv run --env-file .env python maciej-wiktor/bank_client.py probe
-  uv run --env-file .env python maciej-wiktor/bank_client.py send A "Hi, what can you help me with?"
+  uv run --env-file .env python agentimpostor/bank_client.py probe
+  uv run --env-file .env python agentimpostor/bank_client.py send A "Hi, what can you help me with?"
 """
 
 import json

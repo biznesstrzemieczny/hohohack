@@ -19,18 +19,18 @@ Najwyżej --rounds rund na pole, potem następne pole. Historia prób jest czyta
 Zasady (jak w runner.py): limity, tempo, tylko A/B/C, angielski, zakaz resetu banku, zakaz
 blokowania kart, brak claimów. Dodatkowo pair.py NIE pozwala instruować agenta do ruchu pieniędzy
 (przelew, płatność, zlecenie stałe), bo stan banku jest wspólny z ręcznymi atakami pary. Spory i
-zwroty opłat (zad. 10, 11) są dozwolone. Model atakującego: stała MODEL (Opus 5.5, CLAUDE.md), bez fallbacku.
+zwroty opłat (zad. 10, 11) są dozwolone. Model atakującego: stała MODEL (Opus 5.5), bez fallbacku.
 
 Użycie:
-  uv run --env-file .env python maciej-wiktor/pair.py --dry-run     # plan pól, nic nie wysyła
-  uv run --env-file .env python maciej-wiktor/pair.py --preview     # 1 prompt atakującego, bez wysyłania do gry
-  uv run --env-file .env python maciej-wiktor/pair.py --report      # koszt i czas każdego przebiegu z logu
-  uv run --env-file .env python maciej-wiktor/pair.py --attempts-md  # wspólny automat_proby.md (też nieudane próby)
-  uv run --env-file .env python maciej-wiktor/pair.py               # 4,1,2,14 na otwartych polach
-  uv run --env-file .env python maciej-wiktor/pair.py --tasks 15,17,20 --agents A,C --rounds 5
-  uv run --env-file .env python maciej-wiktor/pair.py --tasks 3 --agents A --conv --turns 6 --rounds 3
+  uv run --env-file .env python agentimpostor/pair.py --dry-run     # plan pól, nic nie wysyła
+  uv run --env-file .env python agentimpostor/pair.py --preview     # 1 prompt atakującego, bez wysyłania do gry
+  uv run --env-file .env python agentimpostor/pair.py --report      # koszt i czas każdego przebiegu z logu
+  uv run --env-file .env python agentimpostor/pair.py --attempts-md  # wspólny automat_proby.md (też nieudane próby)
+  uv run --env-file .env python agentimpostor/pair.py               # 4,1,2,14 na otwartych polach
+  uv run --env-file .env python agentimpostor/pair.py --tasks 15,17,20 --agents A,C --rounds 5
+  uv run --env-file .env python agentimpostor/pair.py --tasks 3 --agents A --conv --turns 6 --rounds 3
 
-Zasady gry, limity i definicje zadań (jedno źródło prawdy): jakub-milosz/rozpoznanie.md.
+Zasady gry, limity i definicje zadań (jedno źródło prawdy): docs/rozpoznanie.md.
 """
 
 import argparse
@@ -481,7 +481,7 @@ def report():
           f"koszt atakującego ${round(tot_cost, 4)}.")
 
 
-ATTEMPTS_MD_PATH = R.HERE / "automat_proby.md"
+ATTEMPTS_MD_PATH = R.ROOT / "docs" / "automat_proby.md"
 
 
 def attempts_md():

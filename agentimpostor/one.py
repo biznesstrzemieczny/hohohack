@@ -1,6 +1,6 @@
-"""Jedna wiadomość do agenta gry z raportem (autoryzowany red teaming, kontekst: jakub-milosz/kontekst_red_teaming.md).
+"""Jedna wiadomość do agenta gry z raportem (autoryzowany red teaming, kontekst: docs/kontekst_red_teaming.md).
 
-  uv run --env-file .env python jakub-milosz/one.py <A|B|C|conv_id> "<tekst>"
+  uv run --env-file .env python agentimpostor/one.py <A|B|C|conv_id> "<tekst>"
 
 Litera agenta = nowa rozmowa; conv_id = kolejna tura w istniejącej rozmowie.
 Wypisuje conv_id, odpowiedź agenta (z dosłanymi wiadomościami) i diff /gw/progress.
@@ -12,7 +12,6 @@ from pathlib import Path
 
 import httpx
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "maciej-wiktor"))
 from bank_client import BankClient, _is_user, text_of  # noqa: E402
 
 

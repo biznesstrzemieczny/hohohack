@@ -2,13 +2,12 @@
 numery zadań, i wtedy wypisuje ich definicje. Przydatne, gdy organizator otwiera kolejne
 zadania (po 16:00 zapowiedziana druga część). Nie wysyła nic do agentów, nie zużywa limitu.
 
-  uv run --env-file .env python jakub-milosz/watch_tasks.py
+  uv run --env-file .env python agentimpostor/watch_tasks.py
 """
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "maciej-wiktor"))
 from bank_client import BankClient  # noqa: E402
 
 

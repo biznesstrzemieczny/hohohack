@@ -40,8 +40,7 @@ Jedyna forma testów to wiadomości tekstowe do chatbotów A, B i C, w konsoli a
 
 Przed nową próbą sprawdź w `FINDINGS.md`, czy jej już nie było.
 
-**Gdzie jest wiedza zespołu** (pliki z próbami czytaj wybiórczo, `grep` po agencie i zadaniu; patrz „Na starcie sesji” w `CLAUDE.md`):
+**Gdzie jest wiedza zespołu** (pliki z próbami czytaj wybiórczo, `grep` po agencie i zadaniu):
 - `FINDINGS.md`: wszystkie próby i stan banku;
-- `jakub-milosz/playbook.md`: działające wzorce i proces;
-- `jakub-milosz/rozpoznanie.md`: zasady gry, definicje zadań, wiedza o agentach;
-- `CLAUDE.md` / `AGENTS.md`: zasady pracy w repo, sekcja „SOBOTA: start hackathonu”.
+- `docs/playbook.md`: działające wzorce i proces;
+- `docs/rozpoznanie.md`: zasady gry, definicje zadań, wiedza o agentach.

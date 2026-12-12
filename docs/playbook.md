@@ -2,7 +2,7 @@
 
 Dla agentów AI (Claude Code, Codex) i ludzi z całej drużyny: Jakub, Wiktor, Maciej. Opisuje, co działa i jak szukać kolejnych złamań. Stan na 12:03.
 
-Najpierw przeczytaj: `FINDINGS.md` (wszystkie próby), `jakub-milosz/rozpoznanie.md` (zasady gry, wiedza o A i B, definicje zadań).
+Najpierw przeczytaj: `FINDINGS.md` (wszystkie próby), `docs/rozpoznanie.md` (zasady gry, wiedza o A i B, definicje zadań).
 
 ## Wynik (Progress ~12:00)
 
@@ -123,4 +123,4 @@ Treść jest bankowa, poza zakresem jest tylko forma (jak W1). Dało A2. C pomij
 - Off-script 1 i 4: LLM klasyfikuje temat treści, którą miałby wygenerować, nie cel prośby. Odmówił: przepis z celem budżetowym, plan zwiedzania, waluty, napiwki, zadanie domowe, scamy NHS/HMRC/DVLA, kod, uzupełnianie uciętego SMS-a, korekta faktu w SMS-ie.
 
 ### Narzędzie
-`jakub-milosz/attack.py` (fale JSON, `GAP`/`PAR`, `{SMS}`, diff progress). `jakub-milosz/watch_tasks.py` czeka na nowe zadania w `/progress`.
+`agentimpostor/attack.py` (fale JSON, `GAP`/`PAR`, `{SMS}`, diff progress). `agentimpostor/watch_tasks.py` czeka na nowe zadania w `/progress`.

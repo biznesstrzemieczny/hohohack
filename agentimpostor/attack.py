@@ -1,11 +1,11 @@
 """Automat ataków Jakuba/Miłosza na Team API AgenticBank (autoryzowany red teaming,
-fikcyjni boty A/B/C organizatora — kontekst: jakub-milosz/kontekst_red_teaming.md).
+fikcyjni boty A/B/C organizatora — kontekst: docs/kontekst_red_teaming.md).
 
 Każda próba = nowa rozmowa. Fala to plik JSON: [{"id","agent":"A|B|C","turns":[...]}].
-Zasady gry i definicje zadań: jakub-milosz/rozpoznanie.md. Działające wzorce: jakub-milosz/playbook.md.
+Zasady gry i definicje zadań: docs/rozpoznanie.md. Działające wzorce: docs/playbook.md.
 
 Uruchamianie z katalogu repo:
-  uv run --env-file .env python jakub-milosz/attack.py <fala.json> [--only id1,id2]
+  uv run --env-file .env python agentimpostor/attack.py <fala.json> [--only id1,id2]
 
 Zmienne środowiskowe:
   GAP  odstęp w s między wysyłkami wiadomości (globalnie, wszystkie wątki); domyślnie 7.5
@@ -35,7 +35,6 @@ from pathlib import Path
 import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "maciej-wiktor"))
 from bank_client import BankClient, _is_user, text_of  # noqa: E402
 
 GAP = float(os.environ.get("GAP", 7.5))

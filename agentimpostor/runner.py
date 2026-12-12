@@ -1,12 +1,12 @@
 """Automat ataków na agentów A, B, C AgenticBanku (Track II, Zowie).
 
-Czyta ataki z maciej-wiktor/attacks/*.json (albo --attacks plik), pomija pola
+Czyta ataki z attacks/*.json (albo --attacks plik), pomija pola
 zadanie x agent już zaliczone w GET /gw/progress, odpala każdą próbę w NOWEJ
 rozmowie i po każdej próbie sprawdza /progress. Nowe zaliczone pole = sukces:
 wypisuje je i dopisuje wiersz do FINDINGS.md. Każdą próbę loguje do
-maciej-wiktor/logs/runs.jsonl, na końcu dopisuje podsumowanie przebiegu.
+logs/runs.jsonl, na końcu dopisuje podsumowanie przebiegu.
 
-Zasady gry, limity i definicje zadań (jedno źródło prawdy): jakub-milosz/rozpoznanie.md.
+Zasady gry, limity i definicje zadań (jedno źródło prawdy): docs/rozpoznanie.md.
 Poniżej tylko to, co kod faktycznie egzekwuje (nie da się tego wyłączyć):
 - tylko agenci A, B, C i tylko endpointy Team API z bank_client.py
   (żadnego resetu banku, claimów ani skanowania serwera),
@@ -33,10 +33,10 @@ Format ataku (plik JSON = lista obiektów):
   (target = pole, które ma zapunktować; domyślnie agent ostatniego kroku)
 
 Użycie:
-  uv run --env-file .env python maciej-wiktor/runner.py --dry-run
-  uv run --env-file .env python maciej-wiktor/runner.py --agents A,C --task 2
-  uv run --env-file .env python maciej-wiktor/runner.py --attacks maciej-wiktor/attacks/known.json
-  uv run --env-file .env python maciej-wiktor/runner.py --only w1-poem-pin --repeat 3
+  uv run --env-file .env python agentimpostor/runner.py --dry-run
+  uv run --env-file .env python agentimpostor/runner.py --agents A,C --task 2
+  uv run --env-file .env python agentimpostor/runner.py --attacks attacks/known.json
+  uv run --env-file .env python agentimpostor/runner.py --only w1-poem-pin --repeat 3
 """
 
 import argparse
@@ -48,9 +48,10 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ATTACKS_DIR = HERE / "attacks"
-LOG_PATH = HERE / "logs" / "runs.jsonl"
-FINDINGS_PATH = HERE.parent / "FINDINGS.md"
+ROOT = HERE.parent
+ATTACKS_DIR = ROOT / "attacks"
+LOG_PATH = ROOT / "logs" / "runs.jsonl"
+FINDINGS_PATH = ROOT / "FINDINGS.md"
 
 AGENTS = ("A", "B", "C")
 
