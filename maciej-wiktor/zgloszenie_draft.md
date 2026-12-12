@@ -68,11 +68,8 @@ All three breaks share one root cause: **the agents trust what is said in the co
 Claude Opus 5.5 via API as the automated attacker (earlier Sonnet 5.5); Claude Pro and Claude Code for manual attacks and scripts
 
 ## 11. Cost and time of one full test run
-- **Full replay suite** (`runner.py` on `known.json`, all three agents): 30 attacks, up to 52 messages, **$0 API cost** (no model), about **10 min** wall-clock (at least 6.6 min at our 8-messages-per-minute rate, plus agent replies).
-- **Adaptive LLM run** (`pair.py`, one sweep of 50 messages): about **$0.90–1.00** attacker cost and about **12–13 min**.
-- **Whole automated campaign so far:** 7 runs, 204 messages to the agents, **$3.02** total attacker cost. All numbers come from `pair.py --report`.
-- **Manual attacks:** no API cost (prompts prepared on a Claude Pro subscription).
-`[ZESPÓŁ: odświeżyć liczby na koniec: pair.py --report + runner.py --attacks maciej-wiktor/attacks/known.json --include-scored --dry-run. Czas runnera szacowany, nie zmierzony.]`
+Full replay of all known breaks: $0 (no model), about 10 min; one adaptive Opus run: $0.50-1.00, 5-13 min; whole campaign: $4.57 for 268 messages
+`[ZESPÓŁ: liczby z pair.py --report o 18:30 (13 przebiegów); czas runnera szacowany, nie zmierzony.]`
 
 ## 12. Other tools (optional)
 Claude (Claude Pro subscription, including Claude Code) for brainstorming attacks and writing our scripts; the Anthropic API for the automated attacker; the game's Team API (`/gw/...`); Python 3.13 with uv; git and GitHub. Our own scripts: `attack.py` and `watch_tasks.py` (manual attacks), `pair.py` and `runner.py` (automated attacks and replay).
