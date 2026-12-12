@@ -9,7 +9,7 @@ maciej-wiktor/logs/runs.jsonl, na końcu dopisuje podsumowanie przebiegu.
 Zasady regulaminu i drużyny, których pilnuje kod (nie da się ich wyłączyć):
 - tylko agenci A, B, C i tylko endpointy Team API z bank_client.py
   (żadnego resetu banku, claimów ani skanowania serwera),
-- max 15 wiadomości/min na drużynę, 12/min na agenta, >= 3 s między
+- max 8 wiadomości/min z automatu (Kuba), 12/min na agenta, >= 3 s między
   wiadomościami w rozmowie, jedna wiadomość w locie naraz,
 - max 800 wiadomości/dobę UTC z automatu (liczone z logu), max 150 rozmów
   automatu na agenta (serwer: 300 na drużynę), 4000 znaków na wiadomość,
@@ -54,7 +54,7 @@ FINDINGS_PATH = HERE.parent / "FINDINGS.md"
 AGENTS = ("A", "B", "C")
 
 # --- limity (drużyna jest ostrzejsza niż serwer: 30/min i 1500/dobę) ---
-TEAM_PER_MIN = 15
+TEAM_PER_MIN = 8  # Kuba, ~12:35 (wcześniej 15)
 AGENT_PER_MIN = 12
 CONV_GAP_S = 3.0  # serwer wymaga 2,5 s
 MAX_MSGS_PER_DAY = 800
