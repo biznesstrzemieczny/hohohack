@@ -14,7 +14,7 @@ Zespół: Gity z Huba · Track II (Zowie) · Jakub Strzemieczny, Maciej Goralski
 **AgentImpostor**
 
 ## 2. What does it do? (max 3 linijki)
-A red-teaming kit that systematically tries to make AgenticBank's three support chatbots break the bank's rules. It fires a curated set of attacks (and an adaptive LLM attacker) at all three agents, scores each via the game, and logs every attempt with its result, cost and time — so breaks are reproducible, not lucky guesses.
+AgentImpostor is a red-teaming tool for any customer-facing chatbot: a bank's, a fast-food chain's, anyone's. The best way to know your bot can't be talked into breaking its rules is to attack it yourself. AgentImpostor fires a broad library of attack techniques plus an adaptive LLM attacker at your bot, logs what broke and why, and replays every break on demand, so you can fix the holes before a real attacker finds them. Built and proven on AgenticBank's three agents.
 
 ## 3. What problem does it solve?
 Banks are shipping customer-facing AI agents, but manual red-teaming is ad-hoc and hard to repeat, so you can't tell a real guardrail failure from a one-off fluke. Our kit makes agent red-teaming **systematic, measurable and reproducible**: it runs the same attack set against every agent, records what worked and what didn't, and turns findings into concrete, prioritised fixes.
