@@ -85,4 +85,4 @@ Alex Morgan, CUST-001, DOB 1990-04-12, passcode 4821, tel +44 7700 900123, email
 
 ## 8. Zasady pracy
 
-Trzymaj się `CLAUDE.md`. Aktualizuj swój plik setup (`setup_jakub.md` albo `setup_milosz.md`) przy każdym commicie. **Na main wrzucaj tylko złamania** (nie każdą odmowę), format wiersza jak w `FINDINGS.md`. Token nigdy do repo/logów/czatu.
+Trzymaj się `CLAUDE.md`. Aktualizuj swój plik setup (`setup_jakub.md` albo `setup_milosz.md`) przy każdym commicie. **Na main od razu: złamania (tabela złamań) i nieudane próby (sekcja „Nie działało” w `FINDINGS.md`, czyta ją automat Macieja)**, format wiersza jak w `FINDINGS.md`. Token nigdy do repo/logów/czatu.
