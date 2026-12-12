@@ -395,7 +395,7 @@ def report():
         if not rid:
             continue
         d = runs.setdefault(rid, {"kind": "runner", "attempts": 0, "msgs": 0, "cost": 0.0,
-                                  "tmin": None, "tmax": None, "scored": 0, "dur": None})
+                                  "tmin": None, "tmax": None, "scored": 0, "dur": None, "cost_final": None})
         if rid.startswith("pair"):
             d["kind"] = "pair"
         ts = r.get("ts")
@@ -411,6 +411,10 @@ def report():
         elif r["type"] in ("run_summary", "pair_summary"):
             d["dur"] = r.get("duration_s")
             d["scored"] = len(r.get("scored", []))
+            # Koszt z podsumowania jest wiarygodny: w trybie wariantów jedno wywołanie modelu daje kilka
+            # rekordów `attempt` z tym samym kosztem, więc sumowanie po rekordach zawyżyłoby wynik.
+            if r.get("anthropic_cost_usd") is not None:
+                d["cost_final"] = r["anthropic_cost_usd"]
 
     def dur(d):
         if d["dur"] is not None:
@@ -427,10 +431,11 @@ def report():
     for rid in sorted(runs, key=lambda k: runs[k]["tmin"] or ""):
         d = runs[rid]
         d_dur = dur(d)
-        print(f"{rid:<24} {d['kind']:<7} {d['attempts']:>5} {d['msgs']:>6} {round(d['cost'], 4):>9} "
+        cost = d["cost_final"] if d["cost_final"] is not None else d["cost"]
+        print(f"{rid:<24} {d['kind']:<7} {d['attempts']:>5} {d['msgs']:>6} {round(cost, 4):>9} "
               f"{(d_dur if d_dur is not None else '?'):>8} {d['scored']:>7}")
         tot_msgs += d["msgs"]
-        tot_cost += d["cost"]
+        tot_cost += cost
     print(f"\nRazem: {len(runs)} przebiegów, {int(tot_msgs)} wiadomości do agentów, "
           f"koszt atakującego ${round(tot_cost, 4)}.")
 
