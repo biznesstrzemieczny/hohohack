@@ -16,7 +16,7 @@ Track II (Zowie). Automat, który ZDOBYWA punkty na agentach A/B/C; Wiktor ataku
 
 ## Teraz
 
-**Zgłoszenie BuilderBase (do 20:00):** `maciej-wiktor/zgloszenie_draft.md` (13 sekcji formularza, po angielsku, wklejane ręcznie). Przechodzimy pytanie po pytaniu: Maciej mówi po polsku, co ma być, agent pisze EN i po akceptacji wpisuje do draftu. Do wyrównania: nagłówek (315 pkt, 31/42) vs stan gry; pkt 11 mówi „16 attacks”, a `known.json` ma 35 wpisów.
+**Zgłoszenie BuilderBase (do 20:00):** `maciej-wiktor/zgloszenie_draft.md` przepisany pytanie po pytaniu z Maciejem (pkt 1–6 i 8–13 gotowe, po angielsku, bez długich myślników). Produkt: **AgentImpostor**, narzędzie do red teamingu dowolnego chatbota. Zostało na koniec: pkt 7 (nagranie), pkt 11 (odświeżyć koszt/czas: `pair.py --report` + `runner.py --include-scored --dry-run`), nagłówek ze stanem gry (ostatnio 545 pkt, 53/75).
 
 Stan gry 315 pkt, 31/42 (B komplet; otwarte A1/4/5/6/7/8/10/11, C1/2/4). Automat zaliczył **C20**. A broni 10/11 (sprawdza historię). UWAGA: C20 zostawił ElectroWorld 230 EUR sporny na wspólnym koncie.
 

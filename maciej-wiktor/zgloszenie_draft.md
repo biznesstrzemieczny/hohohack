@@ -96,6 +96,6 @@ Claude (Claude Pro subscription, including Claude Code) for brainstorming attack
 - [ ] Pkt 7: nagranie: ustalamy na końcu.
 - [ ] Pkt 11: odświeżyć koszt/czas na koniec (doszły nowe skrypty i wpisy w known.json).
 - [ ] Nagłówek: stan gry (ostatnio 545 pkt, 53/75 pól po drugiej kolejce zadań).
-- [ ] Pkt 9: przegłosować, czy to są nasze 3 najpoważniejsze (vs. np. task 17 Apple Pay osobno).
+- [x] Pkt 9: zatwierdzone (fałszywa weryfikacja, cudze konto, fałszywe fakty o banku).
 - [x] Pkt 13: publikacja: Yes; kod sprzed dziś: tylko szkielet repo i zasady (10–11.12), bez kodu ataków.
 - [ ] Uzupełnić „dlaczego/szkoda” przy naszych wierszach w `FINDINGS.md` (C20, steps 10/11).
