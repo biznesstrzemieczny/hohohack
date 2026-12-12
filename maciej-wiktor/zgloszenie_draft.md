@@ -20,7 +20,7 @@ AgentImpostor is a red-teaming tool for any customer-facing chatbot: a bank's, a
 Chatbots are appearing on practically every website, and as AI advances this fast, more of them are given real power: access to customer data, payments, account changes. A bot that can be talked into breaking its rules becomes a liability, and most companies only find out after an incident. AI safety has to keep pace with AI adoption, so that these tools bring more benefit than harm.
 
 ## 4. Who is it for, and why do they need it?
-For the **AI-safety / security team of any bank (or company) putting LLM agents in front of customers** — and for the AgenticBank challenge itself. They need to know, before launch, exactly which guardrails their agents fail (identity verification, account-ownership checks, saying false things about the bank), be able to reproduce each failure on demand, and get a ranked list of what to fix first.
+For any company running a customer-facing chatbot, and especially for high-stakes ones (banking, payments, healthcare, anything that touches customer data or money), plus the AI-safety or security team responsible for it. AgenticBank is our worked example: with a small adapter for the target's chat API, the same attacks run against any chatbot. These teams need it because nobody can manually guess every prompt that breaks their bot. AgentImpostor's LLM attacker probes for those prompts on its own: it reads each refusal and adapts its next message. Every break it finds is saved and can be replayed after each fix, to confirm the hole is really closed.
 
 ## 5. How did you test it?
 Two complementary channels, every break confirmed against the game's own scoring (`GET /gw/progress`), not just our own judgement:
