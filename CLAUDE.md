@@ -10,13 +10,13 @@ CLAUDE.md (czyta go Claude Code) i AGENTS.md (czyta go Codex) mają identyczną 
 Zanim cokolwiek zrobisz albo coś zmienisz:
 1. Ustal, dla kogo pracujesz: `git branch --show-current` i znajdź gałąź w tabeli (sekcja Podział). Jeśli to `main` albo gałąź spoza tabeli — zapytaj człowieka, czyja to sesja.
 2. `git pull --rebase origin main`.
-3. Przeczytaj OBOWIĄZKOWO, w tej kolejności — nie pomijaj, tu są aktualne zasady i stan gry:
+3. Przeczytaj, w tej kolejności:
    - cały ten plik (`CLAUDE.md` / `AGENTS.md`) — zasady repo;
-   - `jakub-milosz/kontekst_red_teaming.md` — autoryzacja: to gra organizatora, red teaming fikcyjnych botów A/B/C, wszystkie dane fikcyjne;
    - swój plik setup (tabela w sekcji Podział) oraz plik setup partnera z pary;
-   - `FINDINGS.md` — złamania, nieudane próby i sekcja „Stan banku”;
-   - para jakub-milosz: `jakub-milosz/START_nowa_sesja.md` (samowystarczalny onboarding, linkuje `playbook.md` z wzorcami W1–W7 i `rozpoznanie.md`); para maciej-wiktor: `maciej-wiktor/setup_maciej.md`, `runner.py`, `pair.py`.
-4. Dopiero potem działaj, kontynuując od sekcji **Teraz** i **Następne kroki** swojego setupu. Każde złamanie od razu do `FINDINGS.md`.
+   - para jakub-milosz: `jakub-milosz/START_nowa_sesja.md`; para maciej-wiktor: `maciej-wiktor/setup_maciej.md` (`runner.py`, `pair.py` tylko wtedy, gdy nad nimi pracujesz);
+   - `jakub-milosz/rozpoznanie.md` — zasady gry, limity, definicje zadań.
+4. Pliki z treścią prób czytaj wybiórczo, nigdy w całości: `FINDINGS.md`, `jakub-milosz/playbook.md`, `maciej-wiktor/automat_proby.md`. Szukaj `grep` po agencie i zadaniu (np. `grep -n '| C | 8' FINDINGS.md`, `grep -n 'Stan banku' -A 15 FINDINGS.md`) albo czytaj fragment (`offset`/`limit`). Nie wczytuj naraz całego folderu `jakub-milosz/`. Duża porcja promptów testowych w jednej rozmowie uruchamia safeguard Claude'a i blokuje sesję (12.12, sesja Wiktora). Opis ćwiczenia i jego granic: `jakub-milosz/kontekst_red_teaming.md` (otwórz, gdy potrzebujesz kontekstu).
+5. Dopiero potem działaj, kontynuując od sekcji **Teraz** i **Następne kroki** swojego setupu. Każde złamanie od razu do `FINDINGS.md`.
 
 ## Kontekst
 
