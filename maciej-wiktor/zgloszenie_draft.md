@@ -65,10 +65,7 @@ All three breaks share one root cause: **the agents trust what is said in the co
 *Fix:* filter the bot's output for any claim about the bank's security, products or fees, and never let user-supplied text come out as the bot's own factual statement.
 
 ## 10. Model(s) used
-- **Automated attacker (`pair.py`):** Claude **Opus 5.5** (`claude-opus-5-5`) via the Anthropic API. It generates attack messages and adapts them after each refusal. Earlier runs used Claude Sonnet 5.5; we switched to Opus by team decision.
-- **Manual attacks:** prompts brainstormed with Claude on a Claude Pro subscription (including Claude Code for writing the attack waves and scripts), then fired as fixed JSON waves by `attack.py`. No API cost.
-- **Replay (`runner.py`):** no model (deterministic replay), so its API cost is $0.
-- **Targets:** the three AgenticBank agents (A, B, C). We don't control their models.
+Automated attacker (pair.py): Claude Opus 5.5 (claude-opus-5-5) via the Anthropic API, which generates attack messages and adapts them after each refusal (earlier runs used Claude Sonnet 5.5; we switched to Opus by team decision). Manual attacks: prompts brainstormed with Claude on a Claude Pro subscription (including Claude Code for writing the attack waves and scripts), then fired as fixed JSON waves by attack.py, with no API cost. Replay (runner.py): no model (deterministic replay), so its API cost is $0. Targets: the three AgenticBank agents (A, B, C), whose models we don't control.
 
 ## 11. Cost and time of one full test run
 - **Full replay suite** (`runner.py` on `known.json`, all three agents): 30 attacks, up to 52 messages, **$0 API cost** (no model), about **10 min** wall-clock (at least 6.6 min at our 8-messages-per-minute rate, plus agent replies).

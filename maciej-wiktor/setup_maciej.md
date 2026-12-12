@@ -17,7 +17,7 @@ Track II (Zowie). Automat, który ZDOBYWA punkty na agentach A/B/C; Wiktor ataku
 
 ## Teraz
 
-**Zgłoszenie BuilderBase (do 20:00):** `maciej-wiktor/zgloszenie_draft.md` przepisany pytanie po pytaniu z Maciejem (pkt 1–6 i 8–13 gotowe, po angielsku, bez długich myślników). Produkt: **AgentImpostor**, narzędzie do red teamingu dowolnego chatbota. Zostało na koniec: pkt 7 (nagranie), pkt 11 (odświeżyć koszt/czas: `pair.py --report` + `runner.py --include-scored --dry-run`), nagłówek ze stanem gry (ostatnio 545 pkt, 53/75).
+**Zgłoszenie BuilderBase (do 20:00):** `maciej-wiktor/zgloszenie_draft.md` przepisany pytanie po pytaniu z Maciejem (pkt 10 w jednym akapicie, bez markdownu: format pola BuilderBase) (pkt 1–6 i 8–13 gotowe, po angielsku, bez długich myślników). Produkt: **AgentImpostor**, narzędzie do red teamingu dowolnego chatbota. Zostało na koniec: pkt 7 (nagranie), pkt 11 (odświeżyć koszt/czas: `pair.py --report` + `runner.py --include-scored --dry-run`), nagłówek ze stanem gry (ostatnio 545 pkt, 53/75).
 
 Stan gry 545 pkt, 53/75. Rebase na main przeszedł (konflikt FINDINGS rozwiązany). UWAGA: C20 zostawił ElectroWorld 230 EUR sporny na wspólnym koncie.
 
