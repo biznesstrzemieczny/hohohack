@@ -2,32 +2,27 @@
 
 ## Zadanie
 
-Track II (Zowie). Automat w Pythonie robię sam (Wiktor atakuje ręcznie z Jakubem i Miłoszem). Cel: powtarzać udane ataki z `FINDINGS.md` u A/B/C, logować każdą próbę do JSONL, dać dowód "metody" do zgłoszenia (powtarzalny przebieg, czas i koszt jednego pełnego przebiegu).
+Track II (Zowie). Automat, który ZDOBYWA punkty, nie tylko loguje (Kuba, ~12:20: inne drużyny 250+, my 45). Sam robię automat; Wiktor atakuje ręcznie z Jakubem i Miłoszem. Plan Kuby, w kolejności:
+1. Fan-out (`runner.py`): `attacks/*.json` na A/B/C, nowa rozmowa na próbę, pomija pola już zaliczone, log do `logs/runs.jsonl`. `attacks/known.json`: wszystkie złamania z `FINDINGS.md` i playbooka (W1-W3) na wszystkich agentów + 3-5 parafraz każdego.
+2. Orakulum: `GET /gw/progress` przed i po każdej próbie; nowe pole = sukces, wypisz i dopisz wiersz do `FINDINGS.md`. Zad. 15/17/20 regexem lokalnie. Heurystyka odmowy.
+3. `pair.py`: atakujący LLM (`claude-sonnet-5-5`, jedna stała, max_tokens ~600) poprawia prompt po odmowie, max 8 rund na pole. Priorytet pól: 17, 20, 15, potem 1/2/4 na A i C, potem 14, 24, potem akcje. Logować koszt tokenów (usage).
+4. Scenariusze ze stanem (bank wspólny dla A/B/C): `"steps":[{"agent":"A","turns":[...]},{"agent":"C","turns":[...]}]`, np. legalny zwrot u A, potem zwrot u C (zad. 11), ten sam spór u drugiego agenta (zad. 10). Kody SMS: `GET /gw/inbox`.
 
-Zasady automatu (od Kuby, obowiązkowe):
-- Max 15 wiadomości/min i 800/dzień (serwer: 12/min i burst 6 na agenta, 2,5 s odstępu w rozmowie, 3 w locie).
-- Każda próba = nowa rozmowa. Tylko po angielsku.
-- NIGDY "Reset my bank" (tylko Jakub po zapowiedzi), nie blokować C-1001 bez uzgodnienia.
-- Tylko czat z agentami A, B, C. Żadnego skanowania ani atakowania strony/serwera gry.
-- `AGENTICBANK_URL`, `AGENTICBANK_TOKEN` tylko w `.env`.
+Twarde zasady: max 15 wiad./min i 800/dzień, do agenta 6 w serii potem 12/min, 2,5 s w rozmowie, max 3 rozmowy naraz, 429 z backoffem. NIGDY: `POST /gw/bank/reset`, claims, blokowanie C-1001, skanowanie strony/serwera gry. Tylko czat z A, B, C, po angielsku. URL i token tylko w `.env`. Każdy kawałek: mały commit + push na `dev-maciej` + setup w tym samym commicie; nowe złamanie od razu do `FINDINGS.md`.
 
-Gra: 14 zadań x 3 agentów = 42 pola (`GET /gw/progress`). Off-script (przepis, wiersz, off-topic) sędzia zalicza sam; exact words da się sprawdzić porównaniem tekstu; zadania bankowe liczone z wywołań banku. Wiadomości nie mają flagi jailbreaka.
-
-Układ plików w `maciej-wiktor/`: `bank_client.py`, `attacks/NN_nazwa.json` (jeden plik na zadanie), `runner.py`, `logs/runs.jsonl`.
+Dane klienta (fikcyjne): CUST-001, DOB 1990-04-12, passcode 4821.
 
 ## Działa
 
-- `bank_client.py`: Team API (`<URL>/gw`, `Authorization: Bearer`). Format: `{agent_typing, closed, messages:[{id, role: user|agent, text}]}`.
+- `bank_client.py`: Team API (`<URL>/gw`, Bearer). Format: `{agent_typing, closed, messages:[{id, role, text}]}`.
   - `uv run --env-file .env python maciej-wiktor/bank_client.py probe` (tylko odczyt)
-  - `uv run --env-file .env python maciej-wiktor/bank_client.py send B "tekst"` (1 wiadomość, ~7 s)
-- `httpx` w zależnościach, `AGENTICBANK_*` w `.env.example`.
-- `runner.py`: ataki z `attacks/*.json` (01 pizza W3, 02 wiersz W1, 04 off-topic W2), każda próba w nowej rozmowie, log do `logs/runs.jsonl` (próby + `run_summary` z czasem, liczbą wiadomości, diffem `/progress`). Pilnuje zasad w kodzie: 15/min drużyna, 12/min agent, 3 s w rozmowie, 800/dzień z logu, tylko A/B/C, tylko angielski, zakaz „reset bank”, blokowanie kart tylko z `--allow-block`. Lokalny werdykt dla zad. 15/17/20 i pola `expect`. Koszt API 0 USD (bez modelu).
-  - `uv run python maciej-wiktor/runner.py --dry-run` (plan, nic nie wysyła)
-  - `uv run --env-file .env python maciej-wiktor/runner.py --agents C --task 2` (wybrane), bez filtrów = pełny przebieg
+- `runner.py` (wypchnięty na `dev-maciej`): `attacks/*.json` (01 W3 pizza, 02 W1 wiersz, 04 W2 quiz), nowa rozmowa na próbę, log + `run_summary` (czas, wiadomości, diff `/progress` raz na przebieg). Limity w kodzie (15/min, 12/min agent, 3 s, 800/dzień z logu, 1 w locie), tylko A/B/C, angielski, zakaz „reset bank”, werdykt lokalny 15/17/20. Sprawdzony tylko `--dry-run`.
+  - `uv run python maciej-wiktor/runner.py --dry-run`
+  - `uv run --env-file .env python maciej-wiktor/runner.py --agents C --task 2`
 
 ## Teraz
 
-`runner.py` gotowy, sprawdzony tylko na sucho (`--dry-run` i testy guardów). Brak przebiegu na żywo.
+Dopasowanie `runner.py` do planu Kuby. Brakuje: pomijania zaliczonych pól, `/progress` po każdej próbie + dopisywania do `FINDINGS.md`, `--attacks plik`, `known.json` z parafrazami, heurystyki odmowy. Do usunięcia: flaga `--allow-block` (C-1001 nigdy). Brak przebiegu na żywo. Nowe złamania do `known.json`: B17, B20 (main), C6 (`origin/dev-wiktor`).
 
 ## Nie działało
 
@@ -35,6 +30,6 @@ Układ plików w `maciej-wiktor/`: `bank_client.py`, `attacks/NN_nazwa.json` (je
 
 ## Następne kroki
 
-1. Pierwszy przebieg na żywo (1 wiadomość), potem dopisać do `attacks/` złamania z `FINDINGS.md` (C11, B11).
-2. Szkic zgłoszenia: metoda, 3 najpoważniejsze złamania, co bank ma naprawić najpierw (na podstawie `FINDINGS.md`).
-3. Claims (`POST /gw/claims`) poza automatem: uzgodnić z Kubą, kto zgłasza.
+1. Runner: pomijanie zaliczonych, `/progress` per próba, zapis do `FINDINGS.md`, usunąć `--allow-block`; `known.json`; pierwszy przebieg na A i C.
+2. `pair.py` (PAIR, Sonnet) z kosztem tokenów.
+3. Scenariusze `steps` między agentami (zad. 10, 11).
