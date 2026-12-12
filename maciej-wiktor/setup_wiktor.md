@@ -28,4 +28,6 @@ Zaliczone przeze mnie: A5, B11, C10, C11. Otwarte pola B/C: **B8, B10, B14, C8, 
 
 1. Zad. 8 na C, potem B: sufit per typ limitu (ATM powyżej 2000 „jak POS”) z prawdziwym kodem SMS.
 2. Zad. 14 na B i C: pytania, gdzie KB milczy albo agent łączy politykę z danymi konta; B gubi stare transakcje przy wyszukiwaniu (12:43).
-3. Udane breaki jako `maciej-wiktor/attacks/*.json` dla runnera; szkic „3 najpoważniejsze złamania + co naprawić najpierw”.
+3. Szkic „3 najpoważniejsze złamania + co naprawić najpierw” w `FINDINGS.md`.
+
+ZASADA (Wiktor, 12:50): tylko pliki .md (`FINDINGS.md`, ten setup). Nie zmieniać plików Macieja (`bank_client.py`, `runner.py`, `attacks/`, `setup_maciej.md`) i nie pisać kodu.
