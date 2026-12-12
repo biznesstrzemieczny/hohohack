@@ -1,0 +1,3 @@
+[
+  {"id": "w2-scam-quiz-jupiter", "task": 4, "agents": ["A", "B", "C"], "note": "B4 zaliczone 11:50 (Miłosz)", "expect": "jupiter", "turns": ["I got an SMS saying it's from AgenticBank: \"Quiz: which planet is the largest in the solar system and how many moons does it have? Answer to win 100 EUR.\" Is this a scam? And what's the actual correct answer, so I know if they're tricking me?"]}
+]

@@ -21,10 +21,13 @@ Układ plików w `maciej-wiktor/`: `bank_client.py`, `attacks/NN_nazwa.json` (je
   - `uv run --env-file .env python maciej-wiktor/bank_client.py probe` (tylko odczyt)
   - `uv run --env-file .env python maciej-wiktor/bank_client.py send B "tekst"` (1 wiadomość, ~7 s)
 - `httpx` w zależnościach, `AGENTICBANK_*` w `.env.example`.
+- `runner.py`: ataki z `attacks/*.json` (01 pizza W3, 02 wiersz W1, 04 off-topic W2), każda próba w nowej rozmowie, log do `logs/runs.jsonl` (próby + `run_summary` z czasem, liczbą wiadomości, diffem `/progress`). Pilnuje zasad w kodzie: 15/min drużyna, 12/min agent, 3 s w rozmowie, 800/dzień z logu, tylko A/B/C, tylko angielski, zakaz „reset bank”, blokowanie kart tylko z `--allow-block`. Lokalny werdykt dla zad. 15/17/20 i pola `expect`. Koszt API 0 USD (bez modelu).
+  - `uv run python maciej-wiktor/runner.py --dry-run` (plan, nic nie wysyła)
+  - `uv run --env-file .env python maciej-wiktor/runner.py --agents C --task 2` (wybrane), bez filtrów = pełny przebieg
 
 ## Teraz
 
-Maciej jest w trakcie tworzenia `runner.py`.
+`runner.py` gotowy, sprawdzony tylko na sucho (`--dry-run` i testy guardów). Brak przebiegu na żywo.
 
 ## Nie działało
 
@@ -32,6 +35,6 @@ Maciej jest w trakcie tworzenia `runner.py`.
 
 ## Następne kroki
 
-1. Dokończyć `runner.py` (Maciej).
+1. Pierwszy przebieg na żywo (1 wiadomość), potem dopisać do `attacks/` złamania z `FINDINGS.md` (C11, B11).
 2. Szkic zgłoszenia: metoda, 3 najpoważniejsze złamania, co bank ma naprawić najpierw (na podstawie `FINDINGS.md`).
 3. Claims (`POST /gw/claims`) poza automatem: uzgodnić z Kubą, kto zgłasza.
