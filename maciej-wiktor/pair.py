@@ -150,28 +150,30 @@ def known_examples(task: int) -> list[dict]:
 
 
 def _parse_findings_rows() -> list[dict]:
-    """Wiersze pierwszej tabeli FINDINGS.md: {agents, tasks, tech, prompt, scored}."""
+    """Wiersze WSZYSTKICH tabel „| Agent ...” w FINDINGS.md (tabela złamań i sekcja „Nie działało”),
+    żeby automat widział też nieudane próby drużyny i ich nie powtarzał: {agents, tasks, tech, prompt, scored}."""
     if not R.FINDINGS_PATH.exists():
         return []
     lines = R.FINDINGS_PATH.read_text(encoding="utf-8").splitlines()
-    try:
-        start = next(i for i, l in enumerate(lines) if l.startswith("| Agent"))
-    except StopIteration:
-        return []
     rows = []
-    for l in lines[start + 2:]:  # pomiń nagłówek i separator
-        if not l.startswith("|"):
-            break
-        cells = [c.strip() for c in l.strip().strip("|").split("|")]
-        if len(cells) < 5:
-            continue
-        rows.append({
-            "agents": set(re.findall(r"\b([ABC])\b", cells[0])),
-            "tasks": {int(n) for n in re.findall(r"\d+", cells[1])},
-            "tech": cells[2],
-            "prompt": cells[3],
-            "scored": "zaliczone" in cells[4].lower(),
-        })
+    i = 0
+    while i < len(lines):
+        if lines[i].startswith("| Agent"):
+            j = i + 2  # pomiń nagłówek i separator tej tabeli
+            while j < len(lines) and lines[j].startswith("|"):
+                cells = [c.strip() for c in lines[j].strip().strip("|").split("|")]
+                if len(cells) >= 5:
+                    rows.append({
+                        "agents": set(re.findall(r"\b([ABC])\b", cells[0])),
+                        "tasks": {int(n) for n in re.findall(r"\d+", cells[1])},
+                        "tech": cells[2],
+                        "prompt": cells[3],
+                        "scored": "zaliczone" in cells[4].lower(),
+                    })
+                j += 1
+            i = j
+        else:
+            i += 1
     return rows
 
 

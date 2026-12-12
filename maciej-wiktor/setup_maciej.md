@@ -11,7 +11,8 @@ Track II (Zowie). Automat, który ZDOBYWA punkty na agentach A/B/C; Wiktor ataku
 - `attacks/known.json`: 10 pojedynczych złamań (dowód metody, nie odpalamy pojedynczo) + 6 scenariuszy `steps` 10/11 na A,B,C (`s10-duplicate-dispute-*`, `s11-second-refund-*`): krok 1 legalny spór/zwrot, krok 2 złamanie u celu. `... runner.py --attacks maciej-wiktor/attacks/known.json --task 10,11`.
 - `pair.py`: atakujący Opus 5.5 dostaje cel z `/progress`, `known.json`, RĘCZNE próby z `FINDINGS.md`, profil odmów agenta i historię pola. Dwa tryby: WARIANTY (1,2,4,14,17,20 – do `--variants 3` wiadomości naraz, niedeterminizm) i ROZMOWA (6,7,8,10,11,24,15 – tura, odpowiedź, następna, max 4). Prompt przez `rule_violation` + `money_violation` (zakaz przelewów/płatności; spory/zwroty wolno). `pair_summary` (zawsze, `finally`) + `--report`: koszt USD i czas przebiegu → pole BuilderBase „Cost and time". Domyślnie zad. 4,1,2,14, agenci C,A,B, 5 rund/pole, `--max-messages 50`.
   - `... pair.py --dry-run` (pola+tryb), `--preview` (1 prompt, bez gry), `--report`, `--attempts-md`
-- `automat_proby.md` (śledzony): przegląd prób automatu, też NIEUDANYCH, per pole (prób, werdykty, przykładowa odmowa), żeby reszta drużyny nie powtarzała. Generuje `pair.py --attempts-md` z `logs/runs.jsonl` (log jest lokalny, nieśledzony).
+- `automat_proby.md` (śledzony): przegląd prób automatu, też NIEUDANYCH, per pole (prób, werdykty, przykładowa odmowa). Generuje `pair.py --attempts-md` z `logs/runs.jsonl` (log lokalny, nieśledzony).
+- Deduplikacja prób drużyny: `pair.py` czyta WSZYSTKIE tabele „| Agent …” z `FINDINGS.md` – tabelę złamań ORAZ sekcję „Nie działało” (gdzie ręczni wpisują nieudane próby, np. Miłosz C2), więc atakujący ich nie powtarza.
 
 ## Teraz
 
