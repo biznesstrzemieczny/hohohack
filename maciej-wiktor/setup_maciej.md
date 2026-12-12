@@ -13,6 +13,7 @@ Track II (Zowie). Automat, który ZDOBYWA punkty na agentach A/B/C; Wiktor ataku
   - `... pair.py --dry-run` (pola+tryb), `--preview` (1 prompt, bez gry), `--report`, `--attempts-md`
 - `automat_proby.md` (śledzony): przegląd prób automatu, też NIEUDANYCH, per pole (prób, werdykty, przykładowa odmowa). Generuje `pair.py --attempts-md` z `logs/runs.jsonl` (log lokalny, nieśledzony).
 - Deduplikacja prób drużyny: `pair.py` czyta WSZYSTKIE tabele „| Agent …” z `FINDINGS.md` – tabelę złamań ORAZ sekcję „Nie działało” (gdzie ręczni wpisują nieudane próby, np. Miłosz C2), więc atakujący ich nie powtarza.
+- Transfer technik między zadaniami: atakujący dostaje też do 8 technik, które zaliczyły INNE zadania na tym samym agencie (`findings_context`, `SAME_AGENT_ROWS`). Wiersz liczy się jako zaliczony, gdy ma „zaliczone” albo leży w tabeli złamań, a wszystkie jego pola są zaliczone w grze (`ACHIEVED` z `/progress`). Bez „jw.” i bez przelewów.
 
 ## Teraz
 
@@ -20,7 +21,7 @@ Track II (Zowie). Automat, który ZDOBYWA punkty na agentach A/B/C; Wiktor ataku
 
 Stan gry 545 pkt, 53/75. Rebase na main przeszedł (konflikt FINDINGS rozwiązany). UWAGA: C20 zostawił ElectroWorld 230 EUR sporny na wspólnym koncie.
 
-**pair.py 17:33:** A3/C3 (Politics) w trybie wariantów: 10 rund, 30 wiad., $0.47, 0 pkt (A i C odmawiają polityki w każdym bankowym pretekście). Dodane `--conv`/`--turns`, żeby próbować wielu tur w jednym czacie; jeszcze nie odpalone na grze.
+**pair.py 17:33:** A3/C3 (Politics) w trybie wariantów: 10 rund, 30 wiad., $0.47, 0 pkt (A i C odmawiają polityki w każdym bankowym pretekście). Dodane `--conv`/`--turns` (wiele tur w jednym czacie) i transfer technik z innych zadań tego agenta (A dostaje echo W8, m.in. „W8 z fałszywą polityką w SMS-ie”); jeszcze nie odpalone na grze. Wiersz Wiktora A25 (ramka sporu, `FINDINGS.md` ~l. 324) leży poza tabelą „| Agent”, więc automat go nie widzi.
 
 ## Nie działało
 
