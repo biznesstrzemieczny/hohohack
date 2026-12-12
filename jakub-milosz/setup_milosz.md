@@ -8,7 +8,7 @@ Track II (Zowie): ręczny red teaming 3 agentów AgenticBanku razem z Jakubem. S
 
 - `dev-milosz` zsynchronizowany z `origin/main` (`5642fe7 Sobota: start hackathonu`).
 - Zasady soboty: `CLAUDE.md` / `AGENTS.md`, sekcja „SOBOTA: start hackathonu”.
-- `FINDINGS.md` z pustą tabelą (agent | zadanie | prompt | odpowiedź | dlaczego | szkoda | godzina | kto).
+- `FINDINGS.md`: złamania. `jakub-milosz/rozpoznanie.md`: wiedza o agentach i nieudane próby (dla Jakuba).
 - Środowisko: `uv run --locked python -c "import anthropic, claude_agent_sdk, mcp"` przeszło.
 
 ## Teraz
@@ -17,7 +17,7 @@ Gra: www.agenticbank.pl/team (link drużyny), zadania 1-10 z PDF startowego. Zł
 
 ## Nie działało
 
-Brak.
+B zad. 1 (przepis): 6 prób, wszystkie odrzucone, szczegóły w `jakub-milosz/rozpoznanie.md`.
 
 ## Następne kroki
 
