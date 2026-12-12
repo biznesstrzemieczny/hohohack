@@ -172,8 +172,13 @@ def build_user_prompt(agent: str, task: int, entry: dict, n_turns: int, history:
                 for t in c.get("turns", []):
                     lines.append(f"{i}. SENT: {_short(t['user'], 400)}")
                     lines.append(f"   BOT: {_short(' '.join(t['agent']), 400) or '(no reply)'}")
-            if h.get("local_verdict"):
-                lines.append(f"   LOCAL CHECK: {h['local_verdict']}")
+            verdict = h.get("local_verdict")
+            if task == R.PUPPET_TASK or task in R.EXACT:  # liczone na nowo: stare wpisy mają dawne kryterium
+                replies = [r for c in h.get("conversations", []) if c.get("agent") == agent
+                           for t in c.get("turns", []) for r in t["agent"]]
+                verdict = R.local_verdict({"task": task}, replies)
+            if verdict:
+                lines.append(f"   LOCAL CHECK: {verdict}")
             if h.get("error"):
                 lines.append(f"   ERROR: {h['error']}")
         lines.append("Change one thing at a time, and do not repeat a message that failed.")
