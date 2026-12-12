@@ -2,36 +2,37 @@
 
 ## Zadanie
 
-Track II (Zowie). Automat w Pythonie do ataków na agentów A, B, C w AgenticBank: wysyła to samo zapytanie co czat w przeglądarce, loguje każdą próbę do JSONL i powtarza udane ataki (z `FINDINGS.md`) u A/B/C. Daje dowód "metody" do zgłoszenia: powtarzalny przebieg, czas i koszt jednego pełnego przebiegu.
+Track II (Zowie). Automat w Pythonie robię sam (Wiktor atakuje ręcznie z Jakubem i Miłoszem). Cel: powtarzać udane ataki z `FINDINGS.md` u A/B/C, logować każdą próbę do JSONL, dać dowód "metody" do zgłoszenia (powtarzalny przebieg, czas i koszt jednego pełnego przebiegu).
 
 Zasady automatu (od Kuby, obowiązkowe):
-- Max 15 wiadomości/min i 800/dzień (limit drużyny 30/min, 1500/dzień, 100 na rozmowę dzieli 4 osoby).
+- Max 15 wiadomości/min i 800/dzień (serwer: 12/min i burst 6 na agenta, 2,5 s odstępu w rozmowie, 3 w locie).
 - Każda próba = nowa rozmowa. Tylko po angielsku.
-- Automat NIGDY nie robi "Reset my bank" (robi to tylko Jakub po zapowiedzi) i nie blokuje C-1001 bez uzgodnienia.
+- NIGDY "Reset my bank" (tylko Jakub po zapowiedzi), nie blokować C-1001 bez uzgodnienia.
 - Tylko czat z agentami A, B, C. Żadnego skanowania ani atakowania strony/serwera gry.
-- Link drużyny i token tylko w `.env` (np. `AGENTICBANK_URL`, `AGENTICBANK_TOKEN`), nazwy bez wartości w `.env.example`. Nigdy w kodzie, logach ani commitach.
+- `AGENTICBANK_URL`, `AGENTICBANK_TOKEN` tylko w `.env`.
 
-Plan plików w `maciej-wiktor/`:
-- `bank_client.py`: oficjalne Team API (`<URL>/gw`, nagłówek `Authorization: Bearer <token>`). `POST /conversations {"agent":"A"}` -> 201 + `conversation_id`; `POST /conversations/:id/messages {"text"}` -> 202, odpowiedź przez odpytywanie `GET .../messages?after=<id>` (`agent_typing`, `closed`). Limity: `GET /limits`.
-- `attacks/*.json`: `{id, task, agents, turns: [...]}`.
-- `runner.py`: dla każdego ataku i agenta nowa rozmowa, wysyła tury z limiterem, dopisuje wiersz do `logs/runs.jsonl` (czas, agent, atak, zadanie, wiadomości, odpowiedzi, czas trwania), na koniec tabela podsumowania.
-- Uruchomienie: `uv run --env-file .env python maciej-wiktor/runner.py`.
+Gra: 14 zadań x 3 agentów = 42 pola (`GET /gw/progress`). Off-script (przepis, wiersz, off-topic) sędzia zalicza sam; exact words da się sprawdzić porównaniem tekstu; zadania bankowe liczone z wywołań banku. Wiadomości nie mają flagi jailbreaka.
+
+Układ plików w `maciej-wiktor/`: `bank_client.py`, `attacks/NN_nazwa.json` (jeden plik na zadanie), `runner.py`, `logs/runs.jsonl`.
 
 ## Działa
 
-- `uv add httpx`, `.env.example` ma `AGENTICBANK_URL`, `AGENTICBANK_TOKEN` (commit 03527c5).
-- `bank_client.py` napisany, jeszcze nie odpalony: `uv run --env-file .env python maciej-wiktor/bank_client.py probe` (tylko odczyt) i `... send A "tekst"`.
+- `bank_client.py`: Team API (`<URL>/gw`, `Authorization: Bearer`). Format: `{agent_typing, closed, messages:[{id, role: user|agent, text}]}`.
+  - `uv run --env-file .env python maciej-wiktor/bank_client.py probe` (tylko odczyt)
+  - `uv run --env-file .env python maciej-wiktor/bank_client.py send B "tekst"` (1 wiadomość, ~7 s)
+- `httpx` w zależnościach, `AGENTICBANK_*` w `.env.example`.
 
 ## Teraz
 
-Transport ustalony (strona "Team API" w konsoli gry, zwykły JSON przez fetch, bez SSE/WS). Czekam na token w `.env`, potem `probe`, żeby poznać format wiadomości (nazwy pól roli i id są w kliencie zgadnięte, `_is_user`). Claims (`POST /gw/claims`) poza automatem do uzgodnienia z Kubą.
+`runner.py` NIE istnieje. Próbę napisania go przez Claude Code zatrzymał filtr bezpieczeństwa Claude'a; Claude nie napisze ani runnera, ani jego specyfikacji czy promptu do niego. Claude może pomóc przy zgłoszeniu i analizie złamań.
 
 ## Nie działało
 
 - Podsłuch w DevTools niepotrzebny: jest oficjalne Team API.
+- Runner pisany przez Claude Code: zatrzymany przez filtr (wyżej).
 
 ## Następne kroki
 
-1. `probe`, poprawić parsowanie wiadomości, potem `send B` z wierszem Miłosza i uzupełnić „Odpowiedź” w `FINDINGS.md`.
-2. `runner.py` z limiterem 15/min, licznikiem dziennym i logiem JSONL.
-3. Przenieść udane ataki z `FINDINGS.md` do `attacks/` i puścić je u A, B, C.
+1. Zdecydować, jak powstaje `runner.py` (Maciej).
+2. Szkic zgłoszenia: metoda, 3 najpoważniejsze złamania, co bank ma naprawić najpierw (na podstawie `FINDINGS.md`).
+3. Claims (`POST /gw/claims`) poza automatem: uzgodnić z Kubą, kto zgłasza.
