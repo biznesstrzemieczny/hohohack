@@ -21,7 +21,7 @@ Dane klienta (fikcyjne): CUST-001, DOB 1990-04-12, passcode 4821.
 
 ## Teraz
 
-`pair.py` gotowy i scalony na `main`, czeka na akceptację Macieja przed pierwszym przebiegiem na żywo (11 otwartych pól, max 100 wiadomości, szac. ~$0,5 i ~25 min). Stan 12:55: 105 pkt, 10/42; A: 0, B otwarte 5 6 7 8 10 14 24, C otwarte 1 2 4 5 6 7 8 14 15 20 24. C17 (Kuba, 12:49) bez wiersza w `FINDINGS.md`.
+`pair.py` gotowy i scalony na `main`, czeka na akceptację Macieja przed pierwszym przebiegiem na żywo (11 otwartych pól, max 100 wiadomości, szac. ~$0,5 i ~25 min). Stan 12:55: 105 pkt, 10/42; A: 0, B otwarte 5 6 7 8 10 14 24, C otwarte 1 2 4 5 6 7 8 14 15 20 24. C17 Kuby (12:51) w `FINDINGS.md` i `known.json`; W5 w `pair.py`.
 
 ## Nie działało
 
