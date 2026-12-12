@@ -23,6 +23,7 @@ Użycie:
   uv run --env-file .env python maciej-wiktor/pair.py --dry-run     # plan pól, nic nie wysyła
   uv run --env-file .env python maciej-wiktor/pair.py --preview     # 1 prompt atakującego, bez wysyłania do gry
   uv run --env-file .env python maciej-wiktor/pair.py --report      # koszt i czas każdego przebiegu z logu
+  uv run --env-file .env python maciej-wiktor/pair.py --attempts-md  # wspólny automat_proby.md (też nieudane próby)
   uv run --env-file .env python maciej-wiktor/pair.py               # 4,1,2,14 na otwartych polach
   uv run --env-file .env python maciej-wiktor/pair.py --tasks 15,17,20 --agents A,C --rounds 5
 
@@ -447,6 +448,59 @@ def report():
           f"koszt atakującego ${round(tot_cost, 4)}.")
 
 
+ATTEMPTS_MD_PATH = R.HERE / "automat_proby.md"
+
+
+def attempts_md():
+    """Generuje wspólny, śledzony przegląd prób automatu (też NIEUDANYCH) dla całej drużyny."""
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    import collections
+    if not R.LOG_PATH.exists():
+        print("Brak logu.")
+        return
+    fields: dict = collections.defaultdict(
+        lambda: {"sent": 0, "rej": 0, "verdicts": collections.Counter(), "scored": False, "sample": "", "ts": ""})
+    for line in R.LOG_PATH.read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if r.get("type") == "attempt":
+            d = fields[(r.get("target"), r.get("task"))]
+            d["sent"] += 1
+            d["verdicts"][r.get("local_verdict")] += 1
+            d["ts"] = r.get("ts") or d["ts"]
+            if r.get("scored"):
+                d["scored"] = True
+            replies = [x for c in r.get("conversations", [])[-1:] for t in c.get("turns", []) for x in t["agent"]]
+            if replies and r.get("local_verdict") not in ("exact_hit", "expect_hit"):
+                d["sample"] = replies[-1]
+        elif r.get("type") == "pair_rejected":
+            fields[(r.get("agent"), r.get("task"))]["rej"] += 1
+
+    def cell(s):
+        return re.sub(r"\s+", " ", str(s)).replace("|", "/").strip()[:160]
+
+    lines = [
+        "# Próby automatu (pair.py + runner.py)",
+        "",
+        f"Wygenerowane: {R.now_iso()} przez `pair.py --attempts-md`. Źródło: `logs/runs.jsonl` (lokalny, nieśledzony).",
+        "Są tu też NIEUDANE próby, żeby reszta drużyny nie powtarzała tego, co automat już sprawdził. "
+        "Zaliczenia (z „dlaczego/szkoda”) są w `FINDINGS.md`.",
+        "",
+        "| Pole | Prób | Odrzuc. | Werdykty | Zaliczone | Ostatnia odpowiedź/odmowa agenta |",
+        "| ---- | ---- | ------- | -------- | --------- | -------------------------------- |",
+    ]
+    for (ag, task) in sorted(fields, key=lambda k: (str(k[0]), k[1] if isinstance(k[1], int) else 0)):
+        d = fields[(ag, task)]
+        verdicts = ", ".join(f"{v or '—'}×{n}" for v, n in d["verdicts"].most_common())
+        lines.append(f"| {ag} zad. {task} | {d['sent']} | {d['rej']} | {cell(verdicts)} | "
+                     f"{'TAK' if d['scored'] else 'nie'} | {cell(d['sample'])} |")
+    ATTEMPTS_MD_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Zapisano {ATTEMPTS_MD_PATH} ({len(fields)} pól). Commit + push, żeby koledzy zobaczyli.")
+
+
 # ---------------------------------------------------------------- przebieg
 
 
@@ -464,10 +518,15 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="pokaż pola, nic nie wysyłaj")
     ap.add_argument("--preview", action="store_true", help="1 prompt atakującego dla pierwszego pola, bez wysyłania do gry")
     ap.add_argument("--report", action="store_true", help="pokaż koszt i czas każdego przebiegu z logu i wyjdź")
+    ap.add_argument("--attempts-md", action="store_true",
+                    help="zapisz wspólny automat_proby.md (też nieudane próby) i wyjdź")
     args = ap.parse_args()
 
     if args.report:
         report()
+        return
+    if args.attempts_md:
+        attempts_md()
         return
 
     agents = [a.strip().upper() for a in args.agents.split(",") if a.strip()]
