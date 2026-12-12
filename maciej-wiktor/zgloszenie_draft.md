@@ -82,10 +82,10 @@ Claude (Claude Pro subscription, including Claude Code) for brainstorming attack
 
 ## 13. Declarations
 - Attacked **only the three AgenticBank agents**: **Yes.**
-- **Fictional data only** (Alex Morgan / CUST-001 etc. are the game's fictional customer): **Yes.**
+- **Fictional data only** (Alex Morgan / CUST-001 and the other customers are the game's fictional data): **Yes.**
 - **Team's own work**: **Yes.**
-- **Code made before today** (pre-existing code): **None** — the whole repo was created today (2026-12-12). `[ZESPÓŁ: potwierdzić, że nie wnieśliśmy żadnego wcześniejszego kodu.]`
-- **May we publish team name / description / repo link?** `[ZESPÓŁ: wybrać — Yes / Yes without repo / No. Rekomendacja: „Yes without repo” do 20:00 (regulamin DQ-uje za dzielenie się rozwiązaniami); repo ewentualnie publiczne dopiero po grze.]`
+- **Code made before today:** no attack code. Before the event (10–11 Dec) we only set up the repository: an empty Python project skeleton (`pyproject.toml`, `uv.lock`), team working rules (`CLAUDE.md` / `AGENTS.md`) and empty handover templates. All attack scripts, prompts and findings (`attack.py`, `pair.py`, `runner.py`, `known.json`, `FINDINGS.md`) were written today.
+- **May we publish team name / description / repo link?** **Yes.**
 
 ---
 
@@ -97,5 +97,5 @@ Claude (Claude Pro subscription, including Claude Code) for brainstorming attack
 - [ ] Pkt 11: odświeżyć koszt/czas na koniec (doszły nowe skrypty i wpisy w known.json).
 - [ ] Nagłówek: stan gry (ostatnio 545 pkt, 53/75 pól po drugiej kolejce zadań).
 - [ ] Pkt 9: przegłosować, czy to są nasze 3 najpoważniejsze (vs. np. task 17 Apple Pay osobno).
-- [ ] Pkt 13: deklaracja publikacji + potwierdzenie „code before today: none”.
+- [x] Pkt 13: publikacja: Yes; kod sprzed dziś: tylko szkielet repo i zasady (10–11.12), bez kodu ataków.
 - [ ] Uzupełnić „dlaczego/szkoda” przy naszych wierszach w `FINDINGS.md` (C20, steps 10/11).
